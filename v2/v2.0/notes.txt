@@ -1,0 +1,40 @@
+when I play a chord using the chord buttons and then release the button, it should change to a single note lit up. now, all notes of the chords stay lit even when not playing. the single note should not hit again, it should just continue to be sustained.
+
+when strum or arp are engaged, the first note played stays lit up all the time. it should only be lit when it is playing like the others.
+
+change the octave adjusters to < and > arrows
+
+when you play a root note and switch fast between two chord buttons, there is sometimes a loud sound and never a clean switch between the two.
+
+delete anything inside the current help menu and Integrate the complete Theory Synth User Manual into the existing `HELP` menu modal/drawer.
+
+CRITICAL RULES:
+- Do NOT alter the main faceplate layout, OLED dimensions, vectorscope rendering, audio graph, tuning math, Custom Appearance themes, or per-layer recording behavior.
+- Do NOT add any new buttons to the main faceplate—everything lives strictly inside the existing `HELP` menu.
+
+### Implementation Requirements
+1. **Structure & Navigation:**
+   - Replace the existing brief help text inside the `HELP` modal with a clean, scrollable layout organized into collapsible `<details>` accordions (or compact category tabs) matching these 10 sections:
+     1. Header Bar (`Help`, `Keybinds`, `Settings`)
+     2. Core Audio Engine (`Master`, `Voice`, `FX`)
+     3. Key, Scale & Guardrails (`Root`, `Scale`, `Detect`)
+     4. Chord Engine (`Auto`, `Inv`, `M`/`m`/`°`/`+`, `7`/`9`/`sus4`, Strum/Arp)
+     5. Recorder & Per-Layer Audio (`Record`, Transport, `Vol`, Baked Voice & FX)
+     6. Progression Player (`Progression`, `Chord`, `▶`, `Vol`)
+     7. Metronome (`▶`, `Tap`, `Time`, `BPM`, `Vol`, `Click`)
+     8. OLED Display & Lissajous Vectorscope
+     9. Settings & Appearance (`12-TET` vs. `Just Intonation`, Themes)
+     10. Keyboard & Octave Controls
+   - Include a lightweight search/filter input at the top of the `HELP` modal that filters entries by keyword as the user types.
+
+2. **Styling:**
+   - Match the active theme's CSS variables (background, border, text color, and accent color for active headings/toggles).
+   - Keep body text legible with comfortable line spacing, compact code-style badges for control names (e.g., `Master`, `Inv`, `12-TET`), and a max-height with smooth vertical scrolling so the modal fits cleanly on both Mac and Windows 125%–150% scaled displays.
+
+3. **Content:**
+   - Populate every section with the full user manual content provided above, ensuring no controls are skipped and keeping the explanation of `12-TET` vs. `Just Intonation` accurate.
+
+4. **Verify & Deploy:**
+   - Confirm the `HELP` modal opens and closes cleanly (via both the `Help` button and `Esc`), scrolling and search work properly, and no console errors appear.
+   - Follow the standing GitHub workflow: copy the updated version into the `Theory-synth` repo root, commit, and push to `main`.
+

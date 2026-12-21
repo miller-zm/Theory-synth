@@ -610,16 +610,40 @@
       const rel = this.tone === 'pad' ? Math.max(releaseSec, 0.36) : releaseSec;
       try {
         g.cancelScheduledValues(now);
-        g.setValueAtTime(Math.max(0.0001, g.value), now);
-        g.exponentialRampToValueAtTime(0.0001, now + rel);
+        g.setTargetAtTime(0.0001, now, Math.max(0.003, rel / 4));
         const stopAt = now + rel + 0.03;
         voice.oscs.forEach((o) => o.stop(stopAt));
       } catch (_) {}
     }
 
-    triggerAttack(midis, { tag = 'default', style = 'block', velocity = 0.82, bpm = 96, onNote, onNoteOff } = {}) {
+    sustainOnlyMidi(tag, keepMidi, releaseSec = 0.028) {
+      if (this.arpLoops.has(tag)) {
+        this.triggerRelease(tag, releaseSec);
+        return false;
+      }
+      const group = this.sustainedGroups.get(tag);
+      if (!group) return false;
+      group.timers.forEach((tid) => clearTimeout(tid));
+      group.timers = [];
+      let kept = null;
+      for (const v of group.voices) {
+        if (!kept && !v.stopped && v.midi === keepMidi) {
+          kept = v;
+        } else {
+          this.stopVoice(v, releaseSec);
+        }
+      }
+      if (kept) {
+        group.voices = [kept];
+        return true;
+      }
+      this.sustainedGroups.delete(tag);
+      return false;
+    }
+
+    triggerAttack(midis, { tag = 'default', style = 'block', velocity = 0.82, bpm = 96, releasePrevSec = 0.022, onNote, onNoteOff } = {}) {
       this.ensureContext();
-      this.triggerRelease(tag, 0.05);
+      this.triggerRelease(tag, releasePrevSec);
 
       const sorted = [...new Set(midis)].sort((a, b) => a - b);
       if (!sorted.length) return;

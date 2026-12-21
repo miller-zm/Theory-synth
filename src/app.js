@@ -1030,7 +1030,10 @@
 
     if (uniqueHeld.length > 1 && (state.playStyle === 'strum' || state.playStyle === 'arp')) {
       // Stop any prior individual single-note voices so Strum/Arp owns all held notes cleanly
-      for (const hTag of state.activeHolds.keys()) Audio.triggerRelease(hTag, 0.04);
+      for (const hTag of state.activeHolds.keys()) Audio.triggerRelease(hTag, 0.025);
+      // Clear single-note analysis LED so the first held note does not stay stuck lit
+      state.litByTag.delete('__analysis');
+      state.dimByTag.delete('__analysis');
 
       if (state.playStyle === 'strum') {
         state.litByTag.set('__manual_feel', new Map());
@@ -1042,6 +1045,7 @@
           style: 'strum',
           velocity,
           bpm: state.bpm,
+          releasePrevSec: 0.014,
           onNote: (m) => {
             const rm = state.litByTag.get('__manual_feel');
             if (rm) { rm.set(m, roleByMidi.get(m) || 'root'); updateKeyboardUI(); }
@@ -1057,6 +1061,7 @@
           style: 'arp',
           velocity,
           bpm: state.bpm,
+          releasePrevSec: 0.014,
           onNote: (m) => {
             state.litByTag.set('__manual_feel', new Map([[m, roleByMidi.get(m) || 'root']]));
             updateKeyboardUI();
@@ -1135,26 +1140,50 @@
       updateReadout(chord);
       recordLooperEvent('on', tag, midis, velocity, state.playStyle);
 
+      const prevReleaseSec = isRevoice ? 0.014 : 0.022;
       if (state.playStyle === 'block') {
         state.litByTag.set(tag, roleByMidi);
         updateKeyboardUI();
-        Audio.triggerAttack(midis, { tag, style: 'block', velocity });
+        Audio.triggerAttack(midis, { tag, style: 'block', velocity, releasePrevSec: prevReleaseSec });
       } else if (state.playStyle === 'strum') {
         state.litByTag.set(tag, new Map());
         updateKeyboardUI();
         Audio.triggerAttack(midis, {
-          tag, style: 'strum', velocity,
+          tag, style: 'strum', velocity, releasePrevSec: prevReleaseSec,
           onNote: (m) => { const rm = state.litByTag.get(tag); if (rm) { rm.set(m, roleByMidi.get(m) || 'root'); updateKeyboardUI(); } },
         });
       } else {
         state.litByTag.set(tag, new Map());
         updateKeyboardUI();
         Audio.triggerAttack(midis, {
-          tag, style: 'arp', velocity, bpm: state.bpm,
+          tag, style: 'arp', velocity, bpm: state.bpm, releasePrevSec: prevReleaseSec,
           onNote: (m) => { state.litByTag.set(tag, new Map([[m, roleByMidi.get(m) || 'root']])); updateKeyboardUI(); },
           onNoteOff: () => { state.litByTag.set(tag, new Map()); updateKeyboardUI(); },
         });
       }
+      return;
+    }
+
+    if (isRevoice) {
+      // Chord modifier released while holding a key: clear chord LEDs and keep root note sustaining without re-hitting
+      state.litByTag.delete(tag);
+      state.dimByTag.delete(tag);
+      const keptSustaining = Audio.sustainOnlyMidi(tag, info.midi, 0.028);
+      state.activeHolds.set(tag, [info.midi]);
+      if (!keptSustaining) {
+        Audio.triggerAttack([info.midi], { tag, style: 'block', velocity, releasePrevSec: 0.014 });
+      }
+      const allHeld = [];
+      for (const [, list] of state.activeHolds) allHeld.push(...list);
+      const uniqueHeld = Array.from(new Set(allHeld)).sort((a, b) => a - b);
+      const analysis = T.analyzeActiveNotes(uniqueHeld, state.rootPc, state.scaleId);
+      if (analysis) {
+        state.litByTag.set('__analysis', new Map(analysis.notes.map((n) => [n.midi, n.role])));
+        if (analysis.chordPcRoles) state.dimByTag.set('__analysis', analysis.chordPcRoles);
+        else state.dimByTag.delete('__analysis');
+        updateReadout(analysis);
+      }
+      updateKeyboardUI();
       return;
     }
 
@@ -1564,10 +1593,35 @@
   // WIRE EVENTS
   // =========================================================
   function bindEvents() {
-    // Built-in Help Modal
+    // Built-in Help Modal + Live Search Filter
     el.helpOpenBtn.addEventListener('click', () => el.helpModal.classList.remove('hidden'));
     el.helpCloseBtn.addEventListener('click', () => el.helpModal.classList.add('hidden'));
     el.helpModal.addEventListener('click', (e) => { if (e.target === el.helpModal) el.helpModal.classList.add('hidden'); });
+    const helpSearchInput = document.getElementById('helpSearchInput');
+    const helpNoResults = document.getElementById('helpNoResults');
+    if (helpSearchInput) {
+      const accordions = Array.from(document.querySelectorAll('#helpBody .help-accordion'));
+      helpSearchInput.addEventListener('input', () => {
+        const q = helpSearchInput.value.trim().toLowerCase();
+        let matches = 0;
+        accordions.forEach((det) => {
+          if (!q) {
+            det.classList.remove('hidden');
+            det.open = det.dataset.defaultOpen === 'true';
+            matches++;
+          } else {
+            const hay = det.textContent.toLowerCase();
+            const hit = hay.includes(q);
+            det.classList.toggle('hidden', !hit);
+            if (hit) {
+              det.open = true;
+              matches++;
+            }
+          }
+        });
+        if (helpNoResults) helpNoResults.classList.toggle('hidden', matches > 0);
+      });
+    }
 
     // Tuning System toggle (12-TET / Just Intonation)
     const tuning12Btn = document.getElementById('tuning12TetBtn');

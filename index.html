@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theory Synth v2.0</title>
+  <title>Theory Synth v2.1</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -381,8 +381,8 @@
             <div class="keyboard-meta">
               <div class="left-meta-group">
                 <div class="octave-controls">
-                  <button class="oct-btn icon-arrow" id="octDownBtn" title="Shift down one octave" aria-label="Shift down one octave">↓</button>
-                  <button class="oct-btn icon-arrow" id="octUpBtn" title="Shift up one octave" aria-label="Shift up one octave">↑</button>
+                  <button class="oct-btn icon-arrow" id="octDownBtn" title="Shift down one octave" aria-label="Shift down one octave">&lt;</button>
+                  <button class="oct-btn icon-arrow" id="octUpBtn" title="Shift up one octave" aria-label="Shift up one octave">&gt;</button>
                 </div>
 
                 <!-- Symbol-Only Playback Feel Cycle Button moved directly between Octave & Guardrails -->
@@ -586,69 +586,157 @@
         </div>
       </div>
 
-      <!-- STREAMLINED HELP MANUAL -->
+      <!-- COMPLETE 10-SECTION SEARCHABLE USER MANUAL -->
       <div class="help-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
-        <div class="help-card help-compact-card">
+        <div class="help-card help-manual-card">
           <div class="help-header">
             <div>
-              <h2 id="helpTitle">Quick Guide</h2>
-              <p class="help-subtitle">Concise controls &amp; workflow reference</p>
+              <h2 id="helpTitle">User Manual</h2>
+              <p class="help-subtitle">Complete reference for every knob, button, mode, and OLED readout</p>
             </div>
             <button class="hw-mini-btn" id="helpCloseBtn">Close</button>
           </div>
 
+          <div class="help-search-wrap">
+            <input type="search" id="helpSearchInput" class="help-search-input" placeholder="Search manual (e.g. Just Intonation, Arp, Overdub, Drive, Keybinds)…" aria-label="Search user manual" autocomplete="off" />
+          </div>
+
           <div class="help-body" id="helpBody">
-            <div class="help-two-col">
-              <section class="help-section">
-                <h3>Scale &amp; Chords</h3>
+            <details class="help-accordion" data-default-open="true" open>
+              <summary>1. Header Bar — Help, Keybinds, Settings &amp; Toggles</summary>
+              <div class="help-accordion-body">
                 <ul>
-                  <li><strong>Root / Scale:</strong> Drag or scroll to change key &amp; scale. Every change loads all diatonic chords of that key into the Progression strip.</li>
-                  <li><strong>Detect:</strong> Click to unlock the keybed and detect matching keys from single notes you play.</li>
-                  <li><strong>Auto:</strong> Toggle on for instant diatonic triads; <strong>M, m, °</strong> lock while <strong>7, 9, and sus4</strong> remain active to build diatonic extensions (including <strong>sus#4</strong> where applicable).</li>
-                  <li><strong>M, m, °, 7, 9, sus4:</strong> Hold (click or key) to voice chords live. Release to return to single notes.</li>
-                  <li><strong>Inv:</strong> Cycles Root → 1st Inv → 2nd Inv.</li>
+                  <li><span class="help-badge">Help</span> Opens this searchable 10-section User Manual. Press <kbd>Esc</kbd> or click outside to close.</li>
+                  <li><span class="help-badge">Keybinds</span> Opens the interactive keymap editor where you can click any chord modifier or piano key and press a laptop key to remap it. Includes <span class="help-badge">Reset Defaults</span>.</li>
+                  <li><span class="help-badge">Settings</span> Opens tuning system (<span class="help-badge">12-TET</span> vs. <span class="help-badge">Just Intonation</span>), preset chassis themes, accent color swatches, and the Custom Appearance Builder.</li>
+                  <li><span class="help-badge">Fullscreen</span> Toggles fullscreen mode for distraction-free playing on desktop or tablet.</li>
+                  <li><span class="help-badge">Scope</span> Toggles the live Lissajous XY vectorscope trace behind the OLED readouts without altering audio output.</li>
                 </ul>
-              </section>
+              </div>
+            </details>
 
-              <section class="help-section">
-                <h3>Progression &amp; Metronome</h3>
+            <details class="help-accordion">
+              <summary>2. Core Audio Engine — Master, Voice &amp; FX</summary>
+              <div class="help-accordion-body">
                 <ul>
-                  <li><strong>Chord Knob:</strong> Spin to pick a diatonic chord (or <code>-</code> to end). Click to lock &amp; advance up to 10 chords.</li>
-                  <li><strong>▶ / ■:</strong> Starts/stops Progression or Metronome. All clocks lock together on Beat 1.</li>
-                  <li><strong>Time / BPM / Vol / Tap:</strong> Set meter (2/4–12/8), tempo (30–200), levels, or tap tempo.</li>
-                  <li><strong>Voice / FX / Click:</strong> <strong>Voice</strong> (formerly Tone) selects 11 synth voices + <strong>Drum Kit</strong>. <strong>FX</strong> push-encoder: twist to cycle (<code>Reverb</code>, <code>Delay</code>, <code>Chorus</code>, <code>Filter</code>, <code>Drive</code>), press to adjust amount, twist to set level, press again to lock. <strong>Click</strong> picks 7 rhythm patterns.</li>
+                  <li><span class="help-badge">Master</span> Sets the overall output volume after the bus compressor and FX chain. Turn down if your speakers or headphones clip at high levels.</li>
+                  <li><span class="help-badge">Voice</span> Selects the live synthesizer voice from 12 presets: <em>Warm Rhodes, Soft Sine, Glass Bell, Analog Saw, Plucked Key, Electric Organ, Mellow Pad, Toy Piano, Retro Square, Sub Bass, Marimba</em>, and <em>Drum Kit</em>. Tuned to <strong>A4 = 440 Hz</strong>.</li>
+                  <li><span class="help-badge">FX</span> Push-encoder controlling 5 post-voice effects: <code>Reverb</code>, <code>Delay</code>, <code>Chorus</code>, <code>Filter</code>, and <code>Drive</code>. <strong>Twist</strong> to browse effects, <strong>click/press</strong> to enter edit mode, <strong>twist</strong> to adjust amount (0–100%), and <strong>click/press</strong> again to lock.</li>
+                  <li><span class="help-badge">iPhone / iPad Audio</span> If you hear no sound on iOS, disable the hardware Silent Mode switch and tap the screen once to unlock Web Audio.</li>
                 </ul>
-              </section>
+              </div>
+            </details>
 
-              <section class="help-section">
-                <h3>Record / Loop</h3>
+            <details class="help-accordion">
+              <summary>3. Key, Scale &amp; Guardrails — Root, Scale &amp; Detect</summary>
+              <div class="help-accordion-body">
                 <ul>
-                  <li><strong>● Record:</strong> Auto-starts the metronome (if off), counts in one full measure, then records Layer 1.</li>
-                  <li><strong>Overdub:</strong> Press <strong>●</strong> during playback to layer; press again to commit.</li>
-                  <li><strong>■/▶ · ↶ · ✕:</strong> Stop/restart, undo last layer, or clear all.</li>
-                  <li><strong>Vol:</strong> Dedicated playback volume for recorded layers.</li>
+                  <li><span class="help-badge">Root</span> Moves around the Circle of Fifths to set the musical key. Changing the root updates the orange tonic pips, re-centers <strong>Just Intonation</strong> ratios if active, and reloads the Progression strip with diatonic chords.</li>
+                  <li><span class="help-badge">Scale</span> Cycles through all built-in scales and modes (Major, Minor, Dorian, Phrygian, Lydian, Mixolydian, Harmonic Minor, Pentatonic, and more) via the OLED Rolodex popup.</li>
+                  <li><span class="help-badge">Detect</span> Unlocks the keyboard temporarily and listens to the single notes you play, listing the closest matching keys and scales live in the OLED.</li>
+                  <li><span class="help-badge">Chord Guide</span> Softly highlights the notes of the active progression chord across the keybed to help you improvise melodies.</li>
+                  <li><span class="help-badge">Key Lock</span> Locks out-of-scale keys so every note you press fits cleanly in the current key and scale.</li>
+                  <li><span class="help-badge">White-Key Map</span> Maps the diatonic notes of your selected scale straight onto the white keys for effortless one-hand playing in any key.</li>
+                  <li><span class="help-badge">Scale Highlight</span> Adds a subtle luminous white highlight to every in-scale key across both octaves without locking out accidental notes.</li>
                 </ul>
-              </section>
+              </div>
+            </details>
 
-              <section class="help-section">
-                <h3>Keyboard, Keys &amp; Audio</h3>
+            <details class="help-accordion">
+              <summary>4. Chord Engine — Auto, Inv, Qualities &amp; Feel</summary>
+              <div class="help-accordion-body">
                 <ul>
-                  <li><strong>Controls Bar:</strong> <strong>↓ / ↑</strong> octave shift, Chord Guide, Key Lock, White-Key Map, and <strong>Block / Strum / Arp</strong> (applies to both chord buttons and manually played multi-note chords).</li>
-                  <li><strong>Keybinds:</strong> Open <strong>Keybinds</strong> in the top bar to view or remap every chord and note key interactively.</li>
-                  <li><strong>USB MIDI:</strong> Auto-connects on plug-in. Tuned to <strong>A4 = 440 Hz</strong>.</li>
-                  <li><strong>Tuning (Settings):</strong> Switch between standard 12-TET and Just Intonation (pure harmonic ratios locked to your selected Root key).</li>
-                  <li><strong>No Sound on iPhone?</strong> Turn off the physical Silent Mode switch and tap once to unlock audio.</li>
+                  <li><span class="help-badge">Auto</span> Toggles automatic diatonic chords. When on, pressing any in-scale key voices the chord belonging to that scale degree. Quality buttons <span class="help-badge">M</span> <span class="help-badge">m</span> <span class="help-badge">°</span> lock, while <span class="help-badge">7</span> <span class="help-badge">9</span> <span class="help-badge">sus4</span> remain active for diatonic extensions (including <code>sus#4</code> where applicable).</li>
+                  <li><span class="help-badge">Inv</span> Cycles chord voicing inversion: <strong>Root → 1st Inv → 2nd Inv</strong>.</li>
+                  <li><span class="help-badge">M</span> <span class="help-badge">m</span> <span class="help-badge">°</span> <span class="help-badge">7</span> <span class="help-badge">9</span> <span class="help-badge">sus4</span> Hold via mouse, touch, or laptop key to voice chords live while playing notes. Releasing the modifier while still holding a key smoothly keeps only the root note sustaining without re-attacking it.</li>
+                  <li><span class="help-badge">Block / Strum / Arp</span> Feel cycle button located between the octave arrows and guardrails. Switches chord playback (and manually held multi-note chords) between simultaneous block chords, brushed strummed chords, and tempo-synced 16th-note arpeggios.</li>
                 </ul>
-              </section>
-            </div>
+              </div>
+            </details>
 
-            <div class="legend-grid">
-              <div class="legend-card"><span class="sym-chip role-root">●</span><strong>Root</strong><span>Amber</span></div>
-              <div class="legend-card"><span class="sym-chip role-third">▲</span><strong>3rd</strong><span>Sky Cyan</span></div>
-              <div class="legend-card"><span class="sym-chip role-fifth"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4L21.5 9.3L17.9 20.6H6.1L2.5 9.3Z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span><strong>5th</strong><span>Emerald</span></div>
-              <div class="legend-card"><span class="sym-chip role-ext">✦</span><strong>7th / 9th</strong><span>Violet</span></div>
-              <div class="legend-card"><span class="sym-chip role-other">■</span><strong>Other</strong><span>Coral Magenta</span></div>
-            </div>
+            <details class="help-accordion">
+              <summary>5. Recorder &amp; Per-Layer Audio</summary>
+              <div class="help-accordion-body">
+                <ul>
+                  <li><span class="help-badge">● Record</span> Starts the metronome (if off), plays a one-measure count-in on the OLED, then captures Layer 1. Press again to stop and lock the loop length.</li>
+                  <li><span class="help-badge">Overdub</span> Press <span class="help-badge">●</span> during playback to layer a new part over the existing loop; press again to commit. Each layer bakes in the <strong>Voice</strong> and <strong>FX</strong> settings used when recorded.</li>
+                  <li><span class="help-badge">▶ / ■</span> Stops or restarts loop playback from Beat 1, synced to the metronome clock.</li>
+                  <li><span class="help-badge">↶ Undo</span> Deletes the most recently recorded layer without stopping playback.</li>
+                  <li><span class="help-badge">✕ Clear</span> Deletes all recorded layers and stops the looper.</li>
+                  <li><span class="help-badge">Vol</span> Dedicated playback volume knob for recorded loop layers.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="help-accordion">
+              <summary>6. Progression Player</summary>
+              <div class="help-accordion-body">
+                <ul>
+                  <li><span class="help-badge">Chord</span> Push-encoder to edit the chord slots shown along the bottom of the OLED (up to 10 slots). <strong>Twist</strong> to pick any diatonic chord (or <code>-</code> to end the progression), then <strong>click/press</strong> to lock and advance to the next slot.</li>
+                  <li><span class="help-badge">▶ / ■</span> Starts or stops automatic progression looping. Locks to Beat 1 when the metronome or looper is running.</li>
+                  <li><span class="help-badge">Vol</span> Dedicated volume knob for the Progression Player, independent from live playing and recorded layers.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="help-accordion">
+              <summary>7. Metronome</summary>
+              <div class="help-accordion-body">
+                <ul>
+                  <li><span class="help-badge">▶ / ■</span> Starts or stops the master clock and click track.</li>
+                  <li><span class="help-badge">Tap</span> Tap repeatedly at your desired pulse to set BPM automatically.</li>
+                  <li><span class="help-badge">Time</span> Selects time signature from <code>2/4</code> through <code>12/8</code> (default <code>4/4</code>).</li>
+                  <li><span class="help-badge">BPM</span> Sets tempo from 30 to 200 BPM. Also drives the <strong>Arp</strong> speed and <strong>Delay</strong> feel.</li>
+                  <li><span class="help-badge">Vol</span> Adjusts metronome/drum pattern volume independently of synth output.</li>
+                  <li><span class="help-badge">Click</span> Picks from 7 rhythm patterns: <em>Metronome Click, Basic 4/4 Rock, Lo-Fi Chill, Bossa / Syncopated, Waltz 3/4, Four-on-the-Floor</em>, and <em>Half-Time</em>.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="help-accordion">
+              <summary>8. OLED Display &amp; Lissajous Vectorscope</summary>
+              <div class="help-accordion-body">
+                <ul>
+                  <li><strong>Chord &amp; Function Readout:</strong> Displays the active chord name, Roman numeral function in the current key, and exact interval/note badges.</li>
+                  <li><strong>Scale Label &amp; Progression Strip:</strong> Shows the active key and scale above the chord slot tiles, highlighting the currently playing slot.</li>
+                  <li><strong>Lissajous XY Vectorscope:</strong> Renders a full-bleed stereo phase loop post-FX behind the text. Dry mono notes receive a subtle visualizer-only phase shift so they form smooth closed shapes; Reverb, Delay, Chorus, Filter, and Drive warp the loop in real time.</li>
+                </ul>
+                <div class="legend-grid">
+                  <div class="legend-card"><span class="sym-chip role-root">●</span><strong>Root</strong><span>Amber</span></div>
+                  <div class="legend-card"><span class="sym-chip role-third">▲</span><strong>3rd</strong><span>Sky Cyan</span></div>
+                  <div class="legend-card"><span class="sym-chip role-fifth"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4L21.5 9.3L17.9 20.6H6.1L2.5 9.3Z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span><strong>5th</strong><span>Emerald</span></div>
+                  <div class="legend-card"><span class="sym-chip role-ext">✦</span><strong>7th / 9th</strong><span>Violet</span></div>
+                  <div class="legend-card"><span class="sym-chip role-other">■</span><strong>Other</strong><span>Coral Magenta</span></div>
+                </div>
+              </div>
+            </details>
+
+            <details class="help-accordion">
+              <summary>9. Settings &amp; Appearance — Tuning &amp; Themes</summary>
+              <div class="help-accordion-body">
+                <ul>
+                  <li><span class="help-badge">12-TET</span> Standard twelve-tone equal temperament (default). Every semitone is evenly spaced, allowing effortless modulation across all keys.</li>
+                  <li><span class="help-badge">Just Intonation</span> Pure 5-limit harmonic integer ratios locked to the selected <strong>Root</strong> key. Eliminates beating on consonant intervals (try holding <code>C4 + E4</code> with <code>Soft Sine</code> and <code>FX = 0%</code> in both modes to hear and see the vectorscope lock still).</li>
+                  <li><span class="help-badge">Chassis Themes</span> Choose from 17 light, pastel, warm studio, and dark anodized finishes. The 24-key keyboard remains frosted white across all themes.</li>
+                  <li><span class="help-badge">Accent Color</span> Updates knob position notches, tonic key pips, active Rolodex highlights, and OLED accents.</li>
+                  <li><span class="help-badge">Custom Appearance</span> Pick custom hex colors for Top Bar, Main Body, Buttons, Accent, Background, and Light/Dark Metal knobs. Text contrast adapts automatically.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="help-accordion">
+              <summary>10. Keyboard, Octave &amp; MIDI Controls</summary>
+              <div class="help-accordion-body">
+                <ul>
+                  <li><span class="help-badge">&lt;</span> / <span class="help-badge">&gt;</span> Shifts the 24-key (two-octave) keyboard down or up one full octave.</li>
+                  <li><strong>24-Key Touch &amp; Mouse Playing:</strong> Click or drag across keys, or use multi-touch on tablets/phones to play chords directly.</li>
+                  <li><strong>Laptop Keyboard:</strong> Default chord modifiers are <kbd>`</kbd> (M), <kbd>Tab</kbd> (m), <kbd>1</kbd> (°), <kbd>Q</kbd> (7), <kbd>2</kbd> (9), and <kbd>W</kbd> (sus4). View or customize every mapping in <span class="help-badge">Keybinds</span>.</li>
+                  <li><strong>USB / Web MIDI:</strong> Plug in any class-compliant MIDI keyboard or controller for instant plug-and-play velocity-sensitive input.</li>
+                </ul>
+              </div>
+            </details>
+
+            <p class="help-no-results hidden" id="helpNoResults">No matching manual sections found. Try another keyword.</p>
           </div>
         </div>
       </div>
