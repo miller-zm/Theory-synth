@@ -1,0 +1,20 @@
+STANDING WORKFLOW RULE — Apply this automatically after every future version update (e.g., v2.1, v2.2, etc.) without asking or waiting for a reminder:
+
+1. **Keep Local Version Folders Intact:**
+   - Continue saving each iteration in its own local subfolder (`v2/v2.#/`) as usual.
+
+2. **Sync to Repo Root for GitHub Pages:**
+   - Copy the contents of the newly completed `v2.#` folder directly into the **root** of the `Theory-synth` Git repository folder (replacing the previous root files so `index.html` and its matching CSS/JS/assets sit at the top level—never nested inside a subfolder).
+   - Ensure the main HTML file is named `index.html` (all lowercase) and that every referenced CSS/JS/asset path matches the exact uppercase/lowercase filename on disk (GitHub Pages is case-sensitive).
+
+3. **Commit & Push to `main`:**
+   - Run:
+     ```bash
+     git add .
+     git commit -m "Update to v2.#"
+     git push origin main
+     ```
+   - *(Replace `v2.#` with the actual version number and a brief note of what changed.)*
+
+4. **Confirm Deployment:**
+   - Briefly confirm that the push succeeded and note that `https://miller-zm.github.io/Theory-synth/` will update in ~1–2 minutes.
