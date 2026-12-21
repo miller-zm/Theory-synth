@@ -1,0 +1,12 @@
+Make it so all the keys in the selected scale can be lit up white. make this another guardrail toggle with a symbol, no text. put it next to the others, recenter the group over the keybaord.
+
+the recording playback of a layer should reflect the audio that was recorded. This means that at the time of recording, if there were effects enabled, the playback should have the same effects as when recorded. If the effects are then changed, the playback should still have the original effects. Each layer should do this individually. this is the same for the voice selection. If I recorded rhodes, rhodes should continue to play even if i switch to sine.
+
+It doesn't seem like filter effect does anything
+
+there is some dissonance in major chords and I don't know why. When I play a single note, it rings out lout and clear, but when I add another, any other, they get mixed up and sound worse even if they are a third or fifth. They also get quieter.
+
+Add in an oscilloscope in the accent color on the right side of the OLED. move the scale reading from the top right corner to the bottom left above the progression. space everrything out comfortably on the left side. OLED stays the same dimensions.
+
+right now, the master volume does not control everything, it controls only the keyboard. It should control everything. 
+

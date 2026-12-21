@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V1.2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="chassis" id="chassis" aria-label="Two-Octave Theory Instrument V1.2">
+
+    <!-- TOP HARDWARE BAR -->
+    <header class="topbar">
+      <div class="version-only">V1.2</div>
+
+      <div class="topbar-right">
+        <!-- Independent Key Lock Toggle -->
+        <button class="hw-toggle active" id="keyLockBtn" aria-pressed="true" title="ON dims out-of-key notes; OFF leaves all 25 chromatic keys playable">
+          <span class="dot"></span>
+          <span>Key Lock: <strong id="keyLockState">ON</strong></span>
+        </button>
+
+        <!-- White-Key Map (Transpose to C Major layout) -->
+        <button class="hw-toggle subtle" id="whiteKeyMapBtn" aria-pressed="false" title="Map the selected key onto white keys only">
+          <span class="dot"></span>
+          <span>White-Key Map: <strong id="whiteKeyMapState">OFF</strong></span>
+        </button>
+
+        <!-- MIDI Status Badge -->
+        <div class="status-pill" id="midiStatus" title="Web MIDI auto-detection status">
+          <span class="pill-dot"></span>
+          <span id="midiStatusText">MIDI ready</span>
+        </div>
+
+        <!-- Master Volume -->
+        <label class="vol-control" title="Master Volume">
+          <span class="vol-label">VOL</span>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.72" />
+        </label>
+      </div>
+    </header>
+
+    <!-- UPPER DECK: CIRCLE OF FIFTHS | LIVE WHY READOUT + PROGRESSION | DRUM BEAT & COLLAPSIBLE EAR CHECK -->
+    <section class="upper-deck">
+
+      <!-- Left Module: Circle of Fifths Key Selector -->
+      <div class="panel cof-panel">
+        <div class="panel-head">
+          <span class="panel-title">CIRCLE OF FIFTHS</span>
+          <span class="key-sig-badge" id="keySigBadge">0♯/♭</span>
+        </div>
+
+        <div class="cof-stage">
+          <svg id="cofSvg" viewBox="0 0 240 240" class="cof-svg" role="group" aria-label="Circle of Fifths Key Selector"></svg>
+          <div class="cof-center">
+            <div class="cof-current-key" id="cofCurrentKey">C</div>
+            <div class="cof-current-scale" id="cofCurrentScale">Major</div>
+          </div>
+        </div>
+
+        <div class="scale-controls">
+          <div class="scale-toggle" role="group" aria-label="Scale Base">
+            <button class="scale-btn active" data-scale="major">Major</button>
+            <button class="scale-btn" data-scale="minor">Minor</button>
+          </div>
+          <button class="hw-toggle penta-toggle" id="pentaToggleBtn" aria-pressed="false" title="Toggle Major or Minor Pentatonic scale">
+            <span class="dot"></span>
+            <span>Pentatonic</span>
+          </button>
+        </div>
+
+        <div class="key-diff-banner" id="keyDiffBanner" aria-live="polite">
+          Pattern: W – W – H – W – W – W – H
+        </div>
+      </div>
+
+      <!-- Center Module: Always-Visible "Why" Readout (OLED Display) + Progression -->
+      <div class="center-stack">
+        <div class="oled-panel" id="whyPanel" aria-live="polite">
+          <div class="oled-top">
+            <div class="oled-chord-group">
+              <span class="oled-chord-name" id="readoutName">C</span>
+              <span class="oled-func-badge" id="readoutRoman">I</span>
+              <span class="oled-nash-badge" id="readoutNashville">1</span>
+            </div>
+            <div class="legend-strip" aria-label="Colorblind-safe chord tone legend">
+              <span class="legend-item role-root"><span class="sym">●</span> Root</span>
+              <span class="legend-item role-third"><span class="sym">▲</span> 3rd</span>
+              <span class="legend-item role-fifth"><span class="sym">◆</span> 5th</span>
+              <span class="legend-item role-ext"><span class="sym">○</span> 7th/9th</span>
+            </div>
+          </div>
+
+          <div class="oled-formula" id="readoutFormula">
+            <span class="formula-chip role-root"><span class="sym">●</span> Root <strong>C</strong></span>
+            <span class="formula-sep">–</span>
+            <span class="formula-chip role-third"><span class="sym">▲</span> M3 <strong>E</strong></span>
+            <span class="formula-sep">–</span>
+            <span class="formula-chip role-fifth"><span class="sym">◆</span> P5 <strong>G</strong></span>
+          </div>
+
+          <div class="oled-delta" id="readoutDelta">
+            Select a chord button (<code>M</code>, <code>m</code>, <code>°</code>, <code>7</code>, <code>9</code>, <code>sus4</code>) or play single notes with none selected.
+          </div>
+        </div>
+
+        <!-- 4-Slot Progression -->
+        <div class="panel progression-panel">
+          <div class="panel-head">
+            <span class="panel-title">PROGRESSION</span>
+            <div class="prog-actions">
+              <button class="mini-btn" id="progResetBtn" title="Reset progression">Reset</button>
+              <button class="mini-btn loop-btn" id="progLoopBtn" aria-pressed="false" title="Loop the 4 chords in time with BPM">
+                ▸ Loop
+              </button>
+            </div>
+          </div>
+          <div class="progression-slots" id="progressionSlots" role="list"></div>
+        </div>
+      </div>
+
+      <!-- Right Module: Drum Beat + Compact Collapsible Hear & Find -->
+      <div class="right-stack">
+        <div class="panel pulse-panel">
+          <div class="panel-head">
+            <span class="panel-title">DRUM BEAT</span>
+            <div class="beat-dots" id="beatDots" aria-hidden="true"></div>
+          </div>
+
+          <div class="pulse-row">
+            <button class="hw-action-btn" id="metroToggleBtn" aria-pressed="false">
+              <span class="play-icon" id="metroIcon">▶</span>
+              <span id="metroBtnLabel">Start</span>
+            </button>
+            <div class="meter-switch" role="group" aria-label="Time signature">
+              <button class="meter-btn active" data-meter="4">4/4</button>
+              <button class="meter-btn" data-meter="3">3/4</button>
+            </div>
+          </div>
+
+          <div class="bpm-row">
+            <span class="bpm-label">BPM</span>
+            <input type="range" id="bpmSlider" min="30" max="200" value="96" />
+            <span class="bpm-value" id="bpmValue">96</span>
+          </div>
+        </div>
+
+        <!-- Compact Collapsible Hear & Find (Ear Check) -->
+        <div class="panel ear-panel collapsed" id="earPanel">
+          <button class="ear-collapse-header" id="earCollapseBtn" aria-expanded="false" aria-controls="earBody">
+            <span class="panel-title">HEAR &amp; FIND</span>
+            <span class="ear-chevron" id="earChevron">▾</span>
+          </button>
+          <div class="ear-body hidden" id="earBody">
+            <p class="ear-prompt" id="earPrompt">
+              Listen to a tonic chord or short motif and find it by ear.
+            </p>
+            <div class="ear-actions">
+              <button class="hw-action-btn ear-btn" id="earStartBtn">
+                <span id="earStartLabel">Start</span>
+              </button>
+              <button class="mini-btn hidden" id="earReplayBtn" title="Replay prompt">↻</button>
+              <button class="mini-btn hidden" id="earRevealBtn" title="Reveal answer">Reveal</button>
+              <button class="mini-btn hidden exit-ear-btn" id="earExitBtn" title="Exit Ear Check">Exit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- LOWER DECK: LEFT-HAND CHORDS STRIP + 25-KEY HARDWARE KEYBOARD -->
+    <section class="lower-deck">
+
+      <!-- Left-Hand CHORDS Strip (M, m, °, 7, 9, sus4 — no Clear, compact Inversion) -->
+      <aside class="modifier-strip" aria-label="Chords and Inversion">
+        <div class="panel-head compact">
+          <span class="panel-title">CHORDS</span>
+          <span class="chord-mode-hint" id="chordModeHint">Single</span>
+        </div>
+
+        <div class="chord-grid">
+          <button class="mod-btn chord-btn" data-chord="major" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">M</span>
+          </button>
+          <button class="mod-btn chord-btn" data-chord="minor" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">m</span>
+          </button>
+          <button class="mod-btn chord-btn" data-chord="dim" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">°</span>
+          </button>
+          <button class="mod-btn chord-btn" data-chord="seventh" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">7</span>
+          </button>
+          <button class="mod-btn chord-btn" data-chord="ninth" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">9</span>
+          </button>
+          <button class="mod-btn chord-btn" data-chord="sus4" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">sus4</span>
+          </button>
+        </div>
+
+        <button class="inv-btn compact" id="inversionBtn" aria-label="Cycle Chord Inversion">
+          <span class="inv-state" id="inversionLabel">Root</span>
+          <span class="inv-dots" id="invDots" aria-hidden="true">
+            <i class="active"></i><i></i><i></i>
+          </span>
+        </button>
+      </aside>
+
+      <!-- 25-Key Linear Hardware Keyboard (no text/labels/key letters on keys) -->
+      <div class="keyboard-bay">
+        <div class="keyboard-meta">
+          <div class="octave-controls">
+            <button class="oct-btn" id="octDownBtn" title="Shift down one octave">- Oct</button>
+            <span class="oct-range-badge" id="octRangeBadge">C3–C5</span>
+            <button class="oct-btn" id="octUpBtn" title="Shift up one octave">+ Oct</button>
+          </div>
+
+          <!-- Playback Feel moved into bar directly above the keyboard -->
+          <div class="feel-bar">
+            <span class="feel-label">PLAYBACK FEEL</span>
+            <div class="style-switch" role="group" aria-label="Playback feel">
+              <button class="style-btn active" data-style="block">Block</button>
+              <button class="style-btn" data-style="strum">Strum</button>
+              <button class="style-btn" data-style="arp">Arp</button>
+            </div>
+          </div>
+        </div>
+        <div class="keyboard" id="keyboard" role="application" aria-label="25-key linear keyboard"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="src/theory.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/midi.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

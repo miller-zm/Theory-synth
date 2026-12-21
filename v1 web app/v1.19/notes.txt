@@ -1,0 +1,16 @@
+the dot on the keys that shows where the root is has an orange hue always coming off of it. this should not be orange, it should change based on the accent color.
+
+Fix the pre-Master clipping / crunch discovered in the sine-wave sanity test (polyphony voice isolation passed, but adding 3+ notes creates crunch that persists even when Master volume is lowered):
+
+1. **Lower Per-Voice Gain for Clean Polyphony Headroom:**
+   - Drop each individual synth voice's peak gain to **`0.18–0.22`** (instead of `0.5–1.0`) before summing into the shared bus.
+   - That way, even stacking 4–5 simultaneous notes stays safely under `1.0` (`0 dBFS`) before reaching any FX, compressor, or Master node.
+
+2. **Audit & Bypass `Drive` / `Compressor` at Default:**
+   - Verify the **`Drive`** (`WaveShaperNode`) is completely **bypassed / 100% dry** when `Drive` is `0%`. Do not leave a soft-clip curve active in series when the knob is at zero.
+   - Check the **`DynamicsCompressorNode`** on the master bus: either raise the threshold to `-3 dB` with a gentle ratio (`2:1`) and slower attack, or place it strictly **after** the lowered voice summing gain so normal triads and 7th chords never pump or distort.
+
+3. **Keep Master Output Volume Balanced:**
+   - Because lowering per-voice gain reduces overall loudness slightly, add a clean **post-FX makeup gain** *only* if needed—making sure the signal stays strictly below `1.0` (`0 dBFS`) when holding a 5-note chord at full velocity.
+
+when the vectorscope is on, after displaying a wave leaves a slightly discolored oval where the wave was on the oled.

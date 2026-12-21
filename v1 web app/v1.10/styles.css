@@ -1,0 +1,1095 @@
+:root {
+  --chassis-hood-top: #EBE3D2;    /* Warm sand/cream upper speaker deck */
+  --chassis-hood-bottom: #D7CCB5;
+  --chassis-face-top: #F4F1EB;    /* Matte pearl/putty main faceplate */
+  --chassis-face-bottom: #E4DFD5;
+  --chassis-lip-accent: #C86D4B;  /* Muted terracotta/burnt-sienna recessed base trim */
+  --oled-bg: #0A0B0D;             /* Deep obsidian glass */
+  --key-ivory-top: #FAF8F3;       /* Frosted white lower keys */
+  --key-ivory-bottom: #EBE7DE;
+  --key-acc-top: #F2EFE9;         /* Frosted white upper accidental keys */
+  --key-acc-bottom: #E1DCD2;
+  --key-locked: #B9B5AC;          /* Distinctly darker matte gray for locked keys */
+  --ink-primary: #2F2E2B;         /* Silk-screened charcoal ink */
+  --ink-muted: #6C6961;
+  --knob-metal-light: #F7F5F0;
+  --knob-metal-mid: #DCD8CE;
+  --knob-metal-dark: #B5B0A4;
+  --accent-amber: #E5A038;        /* Orchid-inspired mustard/amber indicator */
+  --accent-coral: #D9534F;        /* Muted matte coral-red for Record button */
+
+  /* Colorblind-safe harmonic LED palette */
+  --role-root: #f59e0b;           /* ● Amber/Orange */
+  --role-third: #38bdf8;          /* ▲ Sky Cyan */
+  --role-fifth: #34d399;          /* ◆ Emerald Mint */
+  --role-ext: #c084fc;            /* ✦ Soft Violet */
+  --role-other: #ec4899;          /* ■ Vibrant Coral Magenta */
+
+  --desk-top: #DDD8CE;
+  --desk-bot: #C0B9AD;
+  --font-sans: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  min-height: 100%;
+  background: radial-gradient(circle at 46% 14%, var(--desk-top) 0%, #CFC9BE 56%, var(--desk-bot) 100%);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.hidden { display: none !important; }
+button:focus, .key:focus, .rotary-dial:focus { outline: none; }
+button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shadow: 0 0 0 2px rgba(229, 160, 56, 0.9); }
+
+/* =========================================================
+   SCULPTED TWO-TONE OUTER ENCLOSURE (ORCHID INSPIRED)
+   ========================================================= */
+.chassis {
+  position: relative;
+  width: 1180px;
+  min-width: 1180px;
+  max-width: 1180px;
+  height: 672px;
+  min-height: 672px;
+  max-height: 672px;
+  border-radius: 38px;
+  background: linear-gradient(180deg, var(--chassis-face-top) 0%, var(--chassis-face-bottom) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.92);
+  border-left: 1px solid rgba(255, 255, 255, 0.85);
+  border-right: 1px solid rgba(0, 0, 0, 0.14);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    0 12px 24px rgba(0, 0, 0, 0.14),
+    0 32px 60px rgba(0, 0, 0, 0.18),
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Bead-blasted anodized surface grain across entire hood & faceplate */
+.chassis::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 38px;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+.grain-overlay { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+/* Orchid-style 4px recessed burnt-sienna bottom accent lip */
+.chassis-lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: linear-gradient(180deg, #B95D3C 0%, var(--chassis-lip-accent) 45%, #A95334 100%);
+  border-radius: 0 0 38px 38px;
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  z-index: 21;
+}
+
+.kit-dimmed { opacity: 0.32; filter: grayscale(1); pointer-events: none; }
+
+/* =========================================================
+   UPPER HOOD / SPEAKER DECK (Warm Sand/Cream + Dual 8-Slot Grilles)
+   ========================================================= */
+.chassis-hood {
+  position: relative;
+  height: 78px;
+  min-height: 78px;
+  max-height: 78px;
+  padding: 0 64px;
+  background: linear-gradient(180deg, var(--chassis-hood-top) 0%, var(--chassis-hood-bottom) 100%);
+  border-radius: 38px 38px 0 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.85),
+    0 3px 6px rgba(0, 0, 0, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+.speaker-grille {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.grille-slot {
+  width: 6px;
+  height: 42px;
+  border-radius: 99px;
+  background: repeating-radial-gradient(circle at 50% 50%, #0D0E10 0px, #0D0E10 1px, #1D1E21 1.5px, #1D1E21 2.2px);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.92),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.hood-center-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hw-mini-btn {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: radial-gradient(ellipse at 50% 25%, #FFFFFF 0%, #EFECE5 58%, #DDD7CA 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 1px solid rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #C2BCB0;
+  border-bottom: 1px solid #ABA598;
+  border-radius: 8px;
+  padding: 0 13px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 0 #C5BFB2, 0 5px 8px rgba(0, 0, 0, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.hw-mini-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C5BFB2, 0 2px 3px rgba(0, 0, 0, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.status-pill {
+  height: 28px;
+  min-width: 118px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: linear-gradient(180deg, #CEC6B5 0%, #DBD4C6 100%);
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+  padding: 0 12px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pill-dot, .hw-toggle .dot {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #D5CFC2 0%, #9E988C 68%, #777268 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(0, 0, 0, 0.14), 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.pill-dot { width: 6.5px; height: 6.5px; flex-shrink: 0; }
+.status-pill.connected { color: #065f46; }
+.status-pill.connected .pill-dot {
+  background: radial-gradient(circle at 35% 30%, #eafff5 0%, #34d399 42%, #059669 100%);
+  box-shadow: 0 0 7px 1px rgba(52, 211, 153, 0.8), inset 0 0.5px 1px #fff;
+}
+
+/* =========================================================
+   LOWER FACEPLATE (Frameless, No Internal Bounding Boxes)
+   ========================================================= */
+.chassis-face {
+  flex: 1;
+  padding: 18px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Symmetrical 3-Column Upper Deck — OLED Horizontally Centered */
+.upper-deck {
+  height: 244px;
+  min-height: 244px;
+  max-height: 244px;
+  display: grid;
+  grid-template-columns: 312px 1fr 312px;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.bare-panel {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 2px;
+  overflow: visible;
+  transition: opacity 0.18s ease, filter 0.18s ease;
+}
+
+/* LEFT WING: Scale + Record/Loop directly left of OLED */
+.left-wing {
+  display: grid;
+  grid-template-columns: 126px 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.scale-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 6px;
+}
+.dual-knobs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 8px;
+}
+.scale-find-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+}
+.find-btn {
+  min-width: 74px;
+  height: 26px;
+}
+.find-btn.active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C5BFB2, 0 2px 3px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.14);
+  color: #0284c7;
+}
+
+/* RECORD / LOOP BAY (Left of centered OLED) */
+.looper-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 4px 6px;
+  gap: 8px;
+}
+.looper-vol-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.looper-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  flex: 1;
+  align-content: center;
+}
+.looper-btn {
+  height: 58px;
+  background: radial-gradient(ellipse at 50% 28%, #FFFFFF 0%, #ECE8DF 56%, #DDD7CA 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 1px solid rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #C2BCB0;
+  border-bottom: 1px solid #ACA699;
+  border-radius: 10px;
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 #C5BFB2, 0 6px 10px rgba(0, 0, 0, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.looper-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #C5BFB2, 0 2px 3px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.14);
+}
+.looper-btn .l-sym { font-size: 19px; line-height: 1; }
+.looper-btn.rec .l-sym { color: var(--accent-coral); }
+.looper-btn.rec.active {
+  background: radial-gradient(ellipse at 50% 30%, #E67572 0%, var(--accent-coral) 65%, #BA3E3A 100%);
+  border-color: #9F322F;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8F2B28, 0 0 12px rgba(217, 83, 79, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+.looper-btn.rec.active .l-sym { color: #FFF8F7; }
+.looper-btn.play.active {
+  background: radial-gradient(ellipse at 50% 30%, #A7F3D0 0%, #34D399 65%, #059669 100%);
+  border-color: #047857;
+  color: #052e1e;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #047857, 0 0 12px rgba(52, 211, 153, 0.45);
+}
+.looper-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ACA699 0%, #C8C2B6 100%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+}
+.looper-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #34d399); border-radius: 999px; }
+.looper-bar-fill.rec { background: linear-gradient(90deg, var(--accent-coral), #EA7E5D); }
+
+/* =========================================================
+   BRUSHED-METAL KNURLED ROTARY DIALS + ROTATING CAP LABELS
+   ========================================================= */
+.rotary-dial {
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #D8D4C9 0deg 4deg, #C4BFAF 4deg 8deg);
+  border: 1px solid #9B9589;
+  box-shadow:
+    5px 8px 14px rgba(0, 0, 0, 0.24),
+    2px 3px 5px rgba(0, 0, 0, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  cursor: ns-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 0.08s ease;
+}
+.rotary-dial.med     { width: 80px; height: 80px; }
+.rotary-dial.encoder { width: 66px; height: 66px; cursor: pointer; }
+.rotary-dial.knob-sm { width: 62px; height: 62px; }
+.rotary-dial.knob-xs {
+  width: 38px;
+  height: 38px;
+  box-shadow:
+    3px 5px 9px rgba(0, 0, 0, 0.22),
+    1px 2px 3px rgba(0, 0, 0, 0.16),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+}
+.rotary-dial.encoder.pressed { transform: scale(0.94); }
+
+.dial-cap {
+  border-radius: 50%;
+  background: conic-gradient(from 45deg, #F8F6F2, #D8D3C8, #FBF9F5, #C7C2B6, #F8F6F2);
+  border: 1px solid #A8A397;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(0, 0, 0, 0.14);
+  position: relative;
+  display: block;
+}
+.rotary-dial.med     .dial-cap { width: 64px; height: 64px; }
+.rotary-dial.encoder .dial-cap { width: 52px; height: 52px; }
+.rotary-dial.knob-sm .dial-cap { width: 48px; height: 48px; }
+.rotary-dial.knob-xs .dial-cap { width: 29px; height: 29px; }
+
+.dial-indicator {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.dial-indicator::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #C77F18 0%, var(--accent-amber) 65%, #F2B957 100%);
+  border-radius: 99px;
+  box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.38), 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.rotary-dial.secondary-dial .dial-indicator::after {
+  background: linear-gradient(180deg, #1E1D1B 0%, #3E3C37 70%, #58554F 100%);
+}
+.rotary-dial.med     .dial-indicator::after { top: 4px; width: 4px; height: 11px; }
+.rotary-dial.encoder .dial-indicator::after { top: 3.5px; width: 3.5px; height: 9px; }
+.rotary-dial.knob-sm .dial-indicator::after { top: 3px; width: 3.5px; height: 8px; }
+.rotary-dial.knob-xs .dial-indicator::after { top: 2px; width: 2.5px; height: 5px; }
+
+.dial-cap-label {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  line-height: 1;
+  text-align: center;
+  transform: translateY(4px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.rotary-dial.med     .dial-cap-label { font-size: 10.5px; transform: translateY(5px); }
+.rotary-dial.encoder .dial-cap-label { font-size: 9.5px;  transform: translateY(4px); }
+.rotary-dial.knob-sm .dial-cap-label { font-size: 8.5px;  transform: translateY(4px); }
+.rotary-dial.knob-xs .dial-cap-label { font-size: 7px;    transform: translateY(2.5px); letter-spacing: 0; }
+#progVolDial .dial-cap-label { font-size: 7.5px; letter-spacing: -0.02em; }
+
+/* =========================================================
+   CENTER: RECESSED OBSIDIAN OLED + PROGRESSION & PROG VOL
+   ========================================================= */
+.center-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.oled-panel {
+  height: 156px;
+  min-height: 156px;
+  max-height: 156px;
+  position: relative;
+  border-radius: 20px;
+  background: var(--oled-bg);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 3px),
+    radial-gradient(circle at 50% 42%, #13161B 0%, #07080A 100%);
+  padding: 12px 16px 10px;
+  box-shadow:
+    inset 0 6px 18px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 2.5px #1E1F22,
+    0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 4px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Faint diagonal glass reflection over obsidian OLED */
+.oled-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 28%, transparent 48%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.oled-content { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; position: relative; z-index: 2; }
+.oled-top { height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.oled-chord-group { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.oled-chord-name { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #F8FAFC; text-shadow: 0 0 8px currentColor; }
+.oled-func-badge { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent-amber); background: rgba(229, 160, 56, 0.14); border: 1px solid rgba(229, 160, 56, 0.45); padding: 1px 7px; border-radius: 6px; text-shadow: 0 0 8px currentColor; }
+.legend-mini { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+.oled-scale-perm { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #CBD5E1; text-shadow: 0 0 8px rgba(203, 213, 225, 0.45); white-space: nowrap; }
+
+.oled-formula { height: 30px; display: flex; align-items: center; gap: 5px; overflow: hidden; white-space: nowrap; }
+.formula-chip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); border: 1px solid currentColor; text-shadow: 0 0 8px currentColor; }
+.formula-chip strong { color: #FFF; font-weight: 700; }
+.formula-sep { color: #566070; font-size: 10px; }
+
+.role-root  { color: var(--role-root);  text-shadow: 0 0 8px currentColor; }
+.role-third { color: var(--role-third); text-shadow: 0 0 8px currentColor; }
+.role-fifth { color: var(--role-fifth); text-shadow: 0 0 8px currentColor; }
+.role-ext   { color: var(--role-ext);   text-shadow: 0 0 8px currentColor; }
+.role-other { color: var(--role-other); text-shadow: 0 0 8px currentColor; }
+
+.oled-prog-strip { height: 42px; display: flex; align-items: center; gap: 4px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 6px; overflow: hidden; }
+.oled-prog-item { flex: 1 1 0; min-width: 0; height: 32px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); line-height: 1.05; overflow: hidden; }
+.oled-prog-item .pr-rom { font-size: 9px; color: var(--accent-amber); font-weight: 700; text-shadow: 0 0 6px currentColor; }
+.oled-prog-item .pr-name { font-size: 10px; color: #F8FAFC; font-weight: 800; text-shadow: 0 0 6px rgba(248, 250, 252, 0.35); }
+.oled-prog-item.blank-slot .pr-name { color: #94A3B8; font-size: 12px; }
+.oled-prog-item.playing-slot { border-color: rgba(229, 160, 56, 0.75); background: rgba(229, 160, 56, 0.16); }
+.oled-prog-item.editing-slot { border-color: #38BDF8; background: rgba(56, 189, 248, 0.18); box-shadow: 0 0 10px rgba(56, 189, 248, 0.35); }
+.oled-prog-item.editing-slot .pr-rom { color: #7DD3FC; }
+
+/* Frameless Progression Controls + Dedicated Prog Vol Knob */
+.prog-bare {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.mini-btn {
+  height: 28px;
+  background: radial-gradient(ellipse at 50% 25%, #FFFFFF 0%, #EFECE5 58%, #DDD7CA 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 1px solid rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #C2BCB0;
+  border-bottom: 1px solid #ABA598;
+  color: var(--ink-primary);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 0 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #C5BFB2, 0 5px 8px rgba(0, 0, 0, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.mini-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C5BFB2, 0 2px 3px rgba(0, 0, 0, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+.mini-btn.loop-btn.icon-only { width: 42px; height: 38px; font-size: 15px; padding: 0; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.mini-btn.loop-btn.active {
+  background: radial-gradient(ellipse at 50% 28%, #F8C96D 0%, var(--accent-amber) 68%, #C17F1D 100%);
+  border-color: #9E6714;
+  color: #1F1200;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8E5B10, 0 0 12px rgba(229, 160, 56, 0.5);
+}
+
+/* OLED Overlays */
+.oled-overlay { position: absolute; inset: 0; background: rgba(10, 11, 13, 0.96); display: flex; align-items: center; justify-content: center; z-index: 5; border-radius: 18px; }
+.cof-arc-track { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; padding: 0 12px; }
+.cof-arc-item { font-family: var(--font-mono); font-weight: 800; color: #64748b; text-align: center; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.cof-arc-item.dist-2 { font-size: 13px; opacity: 0.42; transform: translateY(14px); }
+.cof-arc-item.dist-1 { font-size: 19px; opacity: 0.72; transform: translateY(6px); color: #cbd5e1; text-shadow: 0 0 6px currentColor; }
+.cof-arc-item.dist-0 { font-size: 36px; color: var(--accent-amber); text-shadow: 0 0 14px currentColor; transform: translateY(-2px); }
+
+.rolodex-list { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+.rolodex-item { font-family: var(--font-mono); font-weight: 700; text-align: center; line-height: 1.15; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.rolodex-item.dist-2 { font-size: 10.5px; color: #475569; opacity: 0.45; }
+.rolodex-item.dist-1 { font-size: 13.5px; color: #94a3b8; opacity: 0.78; }
+.rolodex-item.dist-0 { font-size: 20px; font-weight: 800; color: #38bdf8; text-shadow: 0 0 10px currentColor; padding: 2px 14px; border-top: 1px solid rgba(56, 189, 248, 0.35); border-bottom: 1px solid rgba(56, 189, 248, 0.35); }
+
+.metric-popup { flex-direction: row; align-items: baseline; justify-content: center; gap: 12px; }
+.metric-pop-label { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #94a3b8; text-shadow: 0 0 8px rgba(148, 163, 184, 0.35); }
+.metric-pop-num { font-family: var(--font-mono); font-size: 48px; font-weight: 800; line-height: 1; color: var(--accent-amber); text-shadow: 0 0 14px currentColor; }
+.metric-pop-num.count-num { color: #34d399; text-shadow: 0 0 14px currentColor; }
+.metric-pop-unit { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #cbd5e1; text-shadow: 0 0 8px currentColor; }
+
+.finder-popup { flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px 16px; gap: 8px; }
+.finder-head { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.finder-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: #38bdf8; text-shadow: 0 0 8px currentColor; }
+.finder-notes { font-family: var(--font-mono); font-size: 11px; color: var(--accent-amber); text-shadow: 0 0 8px currentColor; }
+.finder-matches { width: 100%; flex: 1; display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; font-family: var(--font-mono); font-size: 11px; color: #94a3b8; overflow: hidden; }
+.finder-chip { padding: 3px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #e0f2fe; font-size: 10.5px; font-weight: 700; text-shadow: 0 0 6px rgba(56, 189, 248, 0.5); }
+
+/* =========================================================
+   RIGHT WING: FRAMELESS METRONOME + TONE & BEAT KNOBS
+   ========================================================= */
+.right-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pulse-panel {
+  height: 152px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 6px 6px;
+  gap: 10px;
+}
+
+.metro-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hw-action-btn.metro-icon-btn {
+  width: 44px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 25%, #FFFFFF 0%, #EFECE5 58%, #DDD7CA 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 1px solid rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #C2BCB0;
+  border-bottom: 1px solid #ABA598;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #C5BFB2, 0 5px 8px rgba(0, 0, 0, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.hw-action-btn.metro-icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C5BFB2, 0 2px 3px rgba(0, 0, 0, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+.hw-action-btn.metro-icon-btn.active {
+  background: radial-gradient(ellipse at 50% 28%, #F8C96D 0%, var(--accent-amber) 68%, #C17F1D 100%);
+  border-color: #9E6714;
+  color: #1F1200;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8E5B10, 0 0 12px rgba(229, 160, 56, 0.5);
+}
+
+.tap-btn { height: 32px; padding: 0 16px; font-family: var(--font-mono); text-transform: uppercase; }
+
+.metro-knobs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
+}
+
+.dual-select-panel {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 2px 8px;
+}
+
+/* =========================================================
+   LOWER DECK: ORCHID SCULPTED CHORD WELL + FROSTED-WHITE KEYBED
+   ========================================================= */
+.lower-deck {
+  height: 294px;
+  min-height: 294px;
+  max-height: 294px;
+  display: grid;
+  grid-template-columns: 214px 1fr;
+  gap: 16px;
+}
+
+.modifier-strip {
+  height: 294px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.18s ease, filter 0.18s ease;
+}
+
+/* Tightly gridded recessed well surrounding Orchid chord cluster */
+.chord-well {
+  flex: 1;
+  display: flex;
+  background: rgba(0, 0, 0, 0.045);
+  border-radius: 14px;
+  padding: 7px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.chord-grid.full-fill {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 8px;
+}
+
+/* Orchid-style scalloped/domed matte ceramic chord switches (ZERO LEDs) */
+.chord-btn {
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 30%, #FFFFFF 0%, #ECE8DF 55%, #DDD7CA 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 1px solid rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #C5BFB2;
+  border-bottom: 1px solid #B3ADA0;
+  border-radius: 10px;
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 4px 0 #C5BFB2, 0 6px 10px rgba(0, 0, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
+}
+.chord-btn:active:not(:disabled),
+.chord-btn.active {
+  transform: translateY(3px);
+  background: radial-gradient(ellipse at 50% 55%, #EAE5DC 0%, #E0DBD0 60%, #D3CEC2 100%);
+  box-shadow: 0 1px 0 #C5BFB2, 0 2px 3px rgba(0, 0, 0, 0.22), inset 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+.chord-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.mod-name { font-size: 17px; font-weight: 800; color: var(--ink-primary); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85); }
+.mod-name.small-lbl { font-size: 13px; letter-spacing: 0.03em; }
+
+/* Keyboard bay */
+.keyboard-bay {
+  height: 294px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.keyboard-meta { height: 28px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 0 2px; }
+.octave-controls { display: inline-flex; align-items: center; gap: 6px; }
+.oct-btn {
+  height: 26px;
+  background: radial-gradient(ellipse at 50% 25%, #FFFFFF 0%, #EFECE5 58%, #DDD7CA 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 1px solid rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #C2BCB0;
+  border-bottom: 1px solid #ABA598;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 7px;
+  cursor: pointer;
+  box-shadow: 0 2.5px 0 #C5BFB2, 0 4px 6px rgba(0, 0, 0, 0.12), inset 0 1px 0 #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.oct-btn.icon-arrow { width: 30px; padding: 0; }
+.oct-btn:active:not(:disabled) { transform: translateY(1.5px); box-shadow: 0 1px 0 #C5BFB2; }
+.oct-btn:disabled { color: #9c978d; cursor: not-allowed; }
+
+.center-toggles { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.hw-toggle {
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: radial-gradient(ellipse at 50% 25%, #FFFFFF 0%, #EFECE5 58%, #DDD7CA 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 1px solid rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #C2BCB0;
+  border-bottom: 1px solid #ABA598;
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2.5px 0 #C5BFB2, inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.hw-toggle:disabled { opacity: 0.42; cursor: not-allowed; }
+.hw-toggle.active { color: var(--ink-primary); }
+.hw-toggle .dot { width: 6.5px; height: 6.5px; }
+.hw-toggle.active .dot { background: radial-gradient(circle at 35% 30%, #fff7d6 0%, var(--accent-amber) 42%, #c97f16 100%); box-shadow: 0 0 8px 1px rgba(229, 160, 56, 0.78); }
+.hw-toggle.guide.active .dot { background: radial-gradient(circle at 35% 30%, #eafff5 0%, #34d399 42%, #059669 100%); box-shadow: 0 0 8px 1px rgba(52, 211, 153, 0.78); }
+.hw-toggle.subtle.active .dot { background: radial-gradient(circle at 35% 30%, #eefaff 0%, #38bdf8 42%, #0284c7 100%); box-shadow: 0 0 8px 1px rgba(56, 189, 248, 0.78); }
+
+.feel-cycle-btn {
+  height: 26px;
+  width: 68px;
+  background: radial-gradient(ellipse at 50% 25%, #FFFFFF 0%, #EFECE5 58%, #DDD7CA 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 1px solid rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #C2BCB0;
+  border-bottom: 1px solid #ABA598;
+  border-radius: 7px;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2.5px 0 #C5BFB2, inset 0 1px 0 #fff;
+}
+
+/* Recessed dark inner keybed cavity */
+.keyboard {
+  position: relative;
+  width: 100%;
+  height: 254px;
+  border-radius: 16px;
+  background: #5E5B55;
+  padding: 5px 4px 5px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 6px 12px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.keys-white-layer { display: flex; width: 100%; height: 100%; }
+
+.key {
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  opacity: 1 !important;
+  transition: background 0.1s ease, box-shadow 0.08s ease, transform 0.05s ease;
+}
+
+/* Lower satin ivory keys (100% opaque, seamless 24-key bed) */
+.key.white {
+  flex: 1 0 calc(100% / 14);
+  width: calc(100% / 14);
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg, var(--key-ivory-top) 0%, var(--key-ivory-bottom) 100%);
+  border-right: 1px solid rgba(0, 0, 0, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #B5B0A4;
+  border-radius: 0 0 8px 8px;
+  z-index: 1;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.82),
+    inset 0 -7px 0 rgba(0, 0, 0, 0.065),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+.key.white:first-child { border-radius: 6px 0 8px 11px; }
+.key.white:last-child { border-right: none; border-radius: 0 6px 11px 8px; }
+
+/* Upper frosted accidental keys with 4px bevel & directional cast shadow */
+.key.black {
+  position: absolute;
+  top: 5px;
+  height: 58%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--key-acc-top) 0%, var(--key-acc-bottom) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 1px solid #D0CBC0;
+  border-right: 1px solid #B9B4A8;
+  border-bottom: 4px solid #CFCAC0;
+  border-radius: 0 0 6px 6px;
+  z-index: 3;
+  box-shadow:
+    4px 7px 10px rgba(0, 0, 0, 0.22),
+    1px 2px 3px rgba(0, 0, 0, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.key.white.lit { transform: translateY(2px); }
+.key.black.lit { transform: translateX(-50%) translateY(2px); }
+
+/* Distinctly darker matte gray for locked keys (still 100% opaque) */
+.key.white.locked, .key.black.locked {
+  background: linear-gradient(180deg, #C2BEB6 0%, var(--key-locked) 100%);
+  cursor: not-allowed;
+}
+.key.black.locked { border-bottom-color: #9F9B92; }
+
+/* Tonic pip */
+.key-root-pip {
+  position: absolute;
+  bottom: 15px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff5cc 0%, var(--accent-amber) 55%, rgba(229, 160, 56, 0.2) 100%);
+  box-shadow: 0 0 10px 3px rgba(229, 160, 56, 0.72);
+  opacity: 0;
+  pointer-events: none;
+}
+.key.black .key-root-pip { bottom: 11px; width: 7px; height: 7px; }
+.key.is-tonic .key-root-pip { opacity: 1; }
+
+/* Chord Guide emerald under-key glow */
+.key.guide-root {
+  background: radial-gradient(ellipse at 50% 88%, rgba(52, 211, 153, 0.52) 0%, rgba(52, 211, 153, 0.14) 55%, transparent 80%), linear-gradient(180deg, var(--key-ivory-top) 0%, #e7f6ef 100%) !important;
+  box-shadow: inset 0 -6px 0 rgba(16, 185, 129, 0.55), inset 0 0 14px rgba(52, 211, 153, 0.35) !important;
+}
+.key.black.guide-root {
+  border-bottom-color: #7ec4a7;
+  box-shadow: 4px 7px 10px rgba(0, 0, 0, 0.22), 1px 2px 3px rgba(0, 0, 0, 0.18), inset 0 0 12px rgba(52, 211, 153, 0.38) !important;
+}
+
+/* Diffused under-key LEDs (bright for played, dimmer for unplayed chord tones) */
+.key.role-root-lit  { background: radial-gradient(ellipse at 50% 48%, rgba(254, 240, 138, 0.96) 0%, rgba(245, 158, 11, 0.74) 60%, rgba(217, 119, 6, 0.62) 100%) !important; box-shadow: inset 0 0 18px rgba(255, 247, 200, 0.7), 0 0 18px rgba(245, 158, 11, 0.62) !important; }
+.key.role-third-lit { background: radial-gradient(ellipse at 50% 48%, rgba(224, 242, 254, 0.96) 0%, rgba(56, 189, 248, 0.74) 60%, rgba(2, 132, 199, 0.6) 100%) !important; box-shadow: inset 0 0 18px rgba(224, 242, 254, 0.75), 0 0 18px rgba(56, 189, 248, 0.62) !important; }
+.key.role-fifth-lit { background: radial-gradient(ellipse at 50% 48%, rgba(209, 250, 229, 0.96) 0%, rgba(52, 211, 153, 0.74) 60%, rgba(5, 150, 105, 0.6) 100%) !important; box-shadow: inset 0 0 18px rgba(209, 250, 229, 0.75), 0 0 18px rgba(52, 211, 153, 0.62) !important; }
+.key.role-ext-lit   { background: radial-gradient(ellipse at 50% 48%, rgba(243, 232, 255, 0.96) 0%, rgba(192, 132, 252, 0.74) 60%, rgba(126, 34, 206, 0.58) 100%) !important; box-shadow: inset 0 0 18px rgba(243, 232, 255, 0.75), 0 0 18px rgba(192, 132, 252, 0.62) !important; }
+.key.role-other-lit { background: radial-gradient(ellipse at 50% 48%, rgba(251, 207, 232, 0.96) 0%, rgba(236, 72, 153, 0.76) 62%, rgba(190, 24, 93, 0.66) 100%) !important; box-shadow: inset 0 0 18px rgba(252, 231, 243, 0.8), 0 0 20px rgba(236, 72, 153, 0.68) !important; }
+
+.key.role-root-dim  { background: radial-gradient(ellipse at 50% 52%, rgba(253, 230, 138, 0.56) 0%, rgba(245, 158, 11, 0.16) 72%, transparent 100%), linear-gradient(180deg, var(--key-ivory-top) 0%, #f1ead9 100%) !important; }
+.key.role-third-dim { background: radial-gradient(ellipse at 50% 52%, rgba(186, 230, 253, 0.56) 0%, rgba(56, 189, 248, 0.16) 72%, transparent 100%), linear-gradient(180deg, var(--key-ivory-top) 0%, #e5eff5 100%) !important; }
+.key.role-fifth-dim { background: radial-gradient(ellipse at 50% 52%, rgba(167, 243, 208, 0.56) 0%, rgba(52, 211, 153, 0.16) 72%, transparent 100%), linear-gradient(180deg, var(--key-ivory-top) 0%, #e4f2eb 100%) !important; }
+.key.role-ext-dim   { background: radial-gradient(ellipse at 50% 52%, rgba(233, 213, 255, 0.56) 0%, rgba(192, 132, 252, 0.16) 72%, transparent 100%), linear-gradient(180deg, var(--key-ivory-top) 0%, #efe8f6 100%) !important; }
+.key.role-other-dim { background: radial-gradient(ellipse at 50% 52%, rgba(249, 168, 212, 0.55) 0%, rgba(236, 72, 153, 0.18) 72%, transparent 100%), linear-gradient(180deg, var(--key-ivory-top) 0%, #f5e6ee 100%) !important; }
+
+.key-badge { position: absolute; top: 14px; font-size: 16px; font-weight: 900; line-height: 1; opacity: 0; color: rgba(24, 24, 27, 0.88); pointer-events: none; }
+.key.black .key-badge { top: 10px; font-size: 12.5px; }
+.key.lit .key-badge { opacity: 1; }
+.key.dim-lit .key-badge { opacity: 0.28; }
+
+/* =========================================================
+   COMPREHENSIVE SCROLLABLE / TABBED HELP MANUAL
+   ========================================================= */
+.help-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(47, 46, 43, 0.52);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 20px;
+}
+
+.help-card {
+  width: 100%;
+  max-width: 1040px;
+  height: 100%;
+  max-height: 606px;
+  background: linear-gradient(180deg, var(--chassis-face-top) 0%, var(--chassis-face-bottom) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 26px;
+  padding: 18px 22px 16px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.help-header h2 { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; color: var(--ink-primary); }
+.help-subtitle { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+
+.help-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+.help-tab {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.help-tab:hover { background: rgba(255, 255, 255, 0.85); color: var(--ink-primary); }
+.help-tab.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #FAF8F3;
+}
+
+.help-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  user-select: text;
+}
+.help-body::-webkit-scrollbar { width: 8px; }
+.help-body::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.06); border-radius: 99px; }
+.help-body::-webkit-scrollbar-thumb { background: #B8B2A6; border-radius: 99px; }
+
+.help-section {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.help-section h3 {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9A5532;
+  margin-bottom: 8px;
+}
+.help-section h4 { font-size: 11.5px; font-weight: 800; color: var(--ink-primary); margin-bottom: 5px; }
+.help-section p, .help-section li { font-size: 12px; line-height: 1.5; color: var(--ink-primary); }
+.help-section ul, .help-section ol { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.help-section p + .help-two-col, .help-section p + .help-table, .help-section ul + .legend-grid { margin-top: 10px; }
+.help-section code, .help-section kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: #ECE8DF;
+  border: 1px solid #CFC9BC;
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--ink-primary);
+}
+.help-two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.help-box {
+  background: rgba(244, 241, 235, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.mono-line { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.65; margin: 5px 0; }
+.muted-note { font-size: 11px !important; color: var(--ink-muted) !important; }
+
+.help-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+}
+.help-table th, .help-table td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+.help-table th {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  background: rgba(235, 227, 210, 0.55);
+}
+.help-table tr:last-child td { border-bottom: none; }
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.legend-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: #14161A;
+  color: #F4F1EB;
+  font-size: 10.5px;
+  text-align: center;
+}
+.legend-card span:last-child { font-size: 9.5px; color: #A6A39C; }
+.sym-chip { font-size: 18px; line-height: 1.1; }

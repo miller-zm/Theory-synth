@@ -1,0 +1,43 @@
+Update the web emulator from V1.1 to V1.2 with the following exact changes:
+
+### 1. Header, Versioning & Layout Cleanup
+- Top left corner: Remove the text and yellow dot completely. Show **only the version number `V1.2`** flush all the way to the left.
+- Remove the mode selector (`Play & Hear` vs. `Reveal the Why`). The "Why" readout should **always be visible**.
+- Above the keyboard:
+  - Remove the text saying "computer keys".
+  - Remove the words "physical layout".
+  - Move the **Playback Feel** control into the bar directly above the keyboard.
+- On the keyboard itself:
+  - Remove all note names, Roman numerals (`I`, `ii`, `iii`, `IV`, `V`, etc.), and laptop key letters from the keys to reflect real hardware.
+  - Because keys are already lit by LEDs, add a small subtle **root-note indicator dot** (e.g., tiny LED pip) on the root key(s) of the active scale/chord so players can stay oriented without text on the keys.
+- Make the **"Hear & Find" (Ear Check)** section smaller and **collapsible** (toggle to expand/collapse).
+- Rename **"Tactile Pulse"** to **"Drum Beat"**.
+- Rename **"Progression Ribbon"** to **"Progression"**.
+- Rename the chord modifier area to **"CHORDS"** (if not already done) and keep it clean without a Clear button.
+
+### 2. Chord Button Behavior & Logic
+- **No auto-play on chord selection:** Selecting/toggling a chord type button must produce **no sound**. Audio should only trigger when a key on the keyboard (or a progression slot) is pressed.
+- **Chord modifier stacking rules:**
+  - `7` alone = **Dominant 7th** (`[0, 4, 7, 10]`)
+  - `M` + `7` = **Major 7th** (`[0, 4, 7, 11]`)
+  - `m` + `7` = **Minor 7th** (`[0, 3, 7, 10]`)
+- **Add Diminished chord button:** Label it with just the degree symbol: `°` (`[0, 3, 6]`).
+- **Higher octave chord behavior:** When a chord type is selected and a key is pressed in the **higher octave**, trigger the chord in that **higher octave** (fix the bug where it currently still triggers in the lower octave).
+- **Two-tier LED chord visualization:** When any chord is played:
+  - The specific notes currently being **played** light up **brightly**.
+  - All **other notes belonging to that same chord** across both octaves light up as well, but **dimmer** (showing chord tone positions across the keyboard).
+
+### 3. Interval Readout Formatting Fix
+- Remove the `#` sign in front of the number for everything played.
+- Fix the ordinal suffixes so they are grammatically accurate (`1st`, `2nd`, `3rd`, `4th`, `5th`, `6th`, `7th`, `8th`, `9th`, etc.) instead of displaying `st` on every number.
+- Place the ordinal number **directly to the left of the word `interval`** (e.g., `4th interval`, `2nd interval`) instead of after/beside it.
+
+### 4. Metronome & Progression Loop Behavior
+- **BPM range:** Expand to `30–200` BPM.
+- **Metronome button icon:** When started, change the triangle **Play** icon to a square **Stop** icon.
+- **Progression loop stop button color:** Make the stop button **orange** when the progression loop is running.
+- **Immediate audio cutoff:** When the progression loop is stopped, cut off the sound of the currently playing chord **immediately**.
+- **Metronome / Progression coupling rules:**
+  - Starting the progression loop does **NOT** start the metronome automatically.
+  - Stopping the progression loop **DOES** stop the metronome automatically if it is currently on.
+  - Stopping the metronome while the progression loop is running does **NOT** stop the progression loop.

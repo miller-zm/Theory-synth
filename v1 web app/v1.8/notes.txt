@@ -1,0 +1,36 @@
+Remove "(blank)" text from progression. only have "-"
+
+bpm and volume of metronome can switch from sliders to knobs. same with loop volume. put it at the top of the section, centered. Same with the master volume.
+
+make the metronome start button smaller, delete text leave triangle.
+
+change the shape of 7/9 from an open circle to a closed four pointed star shape. keep color the same. 
+
+make the chord buttons only active when they are being held down. map "`" key to M, tab key to m, "1" key to dim, "q" key to 7, "2" key to 9, and "w" key to sus4. remap the upper scale starting at the "e" key running until "]". this way, the chord keys need to be held down to be engaged. The auto button should remain a toggle button. Reove the lights from all of the buttons in this section. Change the inversion button to always read "Inv" but still have the same functionality. 
+
+Add single word descriptions on top of the knobs. These should rotate with the knobs themselves. for the progression knob, write "Prog." Tone, Beat, Root, Scale, Vol, Time
+
+Remove the small gap between the two scale lengths on the keyboard.
+
+change the - Oct and + oct buttons to down arrow and up arrow. Remove the octabe number readout. (C3-B4)
+
+Remove the "scale" text and the bounding box on the section. move the find button to the bottom and center it under the knobs. Remove the light from the find button. 
+
+Remove the layer number readout and the light next to it from the recording section. Remove the bounding box around it.
+
+Remove the bounding box around the tone and metronome knobs
+
+Remove the bounding box around the metronome section
+
+Change the 4/4 and 3/4 slider to a knob that covers most basic time signitures. readout on output screen.
+
+Remove the bounding box from the chords section
+
+Remove the lights from the metronome section
+
+Remove the bounding box around the loop/record section
+
+
+
+
+

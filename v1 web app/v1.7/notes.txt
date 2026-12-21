@@ -1,0 +1,18 @@
+delete "progression" text and the blue text that tells the slot. move the knob and the play button to the left side. remove the bounding box for the progression section.
+
+change the white light up color to a new, different color.
+
+switch the scroll direction on all of the knobs.
+
+add a help page on the top bar. This goes to a document explaining each section of the synth and all of its capabilities.
+
+change "drum beat" to "metronome"
+
+decrease size of the record/loop section. it is taking up way more space than it needs. keep all of the abilities the same
+
+make sure A4 is tuned to 440 Hz
+
+change the tone and metronome dropdowns to side by side knobs with rolodex readouts on the output screen. no labels
+
+add a volume slider for the recording playback with read out on the output screen.
+

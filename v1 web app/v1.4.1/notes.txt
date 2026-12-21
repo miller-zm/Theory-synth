@@ -1,0 +1,34 @@
+Make a new feature in the chords menu called "auto". When in auto mode, chord buttons are disabled. Any key that is pressed in the scale plays the chord rooted on that note that holds the notes of the scale.
+For example, in the major scale:
+1 - major
+2 - minor
+3 - minor
+4 - major
+5 - major
+6 - minor
+7 - diminished
+
+Also, uncrowd the chord section and reduce the size of the inversion button. make the chord buttons look similar to the buttons on the Orchid synth. Make the major/minor scale switch and pentatonic button into another unlabeled knob that cycles through the following scales:
+major
+major pentatonic
+Natural minor
+harmonic minor
+melodic minor
+minor pentatonic
+blues scale
+
+When the knob is turned, have the scale types cycle through on the output screen like a rolodex, having the selected scale in bright text in the center of the screen and the others smaller above and below in dim text. Some scales may not be on the output screen until rolodex is rotated.
+
+Similar thing with the scale root selector knob, but this should keep the circular nature of the circle of fifths. Again, not all letters need to be on the screen.
+
+Increase the time that any non-permenant output is visible on the screen.
+
+Add a permenant reading on the output screen of the scale that is selected
+
+squash the progression knobs (comfortably) to the left side of the section and reduce the size of the section accordingly. Remove the chord reading from under these knobs. Add a permenant output to the output screen above the knobs that shows the chord selected, both roman numeral notation and chord name.
+
+Add a bpm tap setter next to the bpm. Move the bpm output to the output screen, and have it appear when bpm is changed. then have it disappear shortly after.
+
+reduce the horizontal size of the output screen, making it only big enough for what is needed.
+
+in the open space, make a record/loop button that has a button for record. Pressing the record button records whatever is played on the keyboard (not the drum beat). Pressing the record button again while recording stops recording and starts looping the recording. Pressing the record button again records another layer on top of the original recording. Another button is the delete button, which removes the most recent layer. The stop button stops looping, but no layers are deleted. When started again, the loop begins from the start of the loop. The final button is the delete all button, which removes all layers and stops the looping.

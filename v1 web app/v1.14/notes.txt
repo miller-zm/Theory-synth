@@ -1,0 +1,41 @@
+round the corners of the pentagon a little bit
+
+within the logo, make the bottom surface of the pentagon in line with the bottom surfaces of all the rest of the shapes.
+
+decrease size of the pentagon and the pink square by a little bit.
+
+decrease size of buttons in record section
+
+vertically uncrowd the metronome section
+
+move the scale knob and find button up a little bit
+
+Change master volume from "Vol" to "Master"
+
+Change "Beat" to "Click"
+
+Change "find" to "Detect"
+
+Change "Prog" to "chord"
+
+Remove the outer rings from the knobs. Increase knob size to be right in the middle of the previous outer radius and the radius of the inner section.
+
+Remove the "MIDI Ready" icon
+
+In the appearance menu, make custom appearances possible. 
+
+Color palette slots should be:
+Color of the top bar
+Color of the main body
+Color of the buttons
+Color of the knobs - choose between dark or light metal
+Accent color
+Background color
+
+Make any color choosable with a color picker. Allow hex code input as well.
+
+Adjust text color accordingly to make sure all text is comfortable to read over the various sections. some sections may have different text color than others.
+
+Add another appearance section for custom appearances.
+
+give the metronome play and tap a little more space from each other.

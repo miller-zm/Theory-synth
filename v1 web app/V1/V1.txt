@@ -1,0 +1,43 @@
+Build a single-page, offline-first interactive web app that emulates a new beginner-friendly musical instrument designed to teach music theory (inspired by Telepathic Instruments Orchid and Nopia, but built on a two-octave linear keyboard so users actually learn *why* and *how* chords and scales work).
+
+### Tech Stack & Core Requirements
+- Use React + Tailwind CSS (or clean HTML/CSS/JS) with **Tone.js** (or native Web Audio API) for low-latency polyphonic audio (warm electric piano / Rhodes-like synth tone, no external samples required so it works offline).
+- Include basic **Web MIDI API** input support (auto-detect connected USB MIDI keyboards, mirror incoming notes on the 25-key display and "Why" readout, with graceful fallback if unsupported).
+- Clean, tactile hardware-inspired UI (dark matte chassis feel, clear contrast, generous touch targets).
+- **Colorblind-safe encoding:** Never rely on color alone. Pair chord-tone roles with distinct shapes/badges on the keys:
+  - Root = filled circle (●)
+  - 3rd = triangle (▲)
+  - 5th = diamond (◆)
+  - 7th / Extension = ring (○)
+
+### 1. Playing Surface: 25-Key Linear Keyboard (2 Full Octaves, C3 to C5)
+- Linear left-to-right piano layout spanning two full octaves so users can see inversions stack spatially and watch scale patterns repeat across registers.
+- Support both mouse/touch playing and computer keyboard mapping (lower row for bottom octave, upper row for top octave).
+
+### 2. Controls & Key Selection
+- **Circle of Fifths Key Selector:** Interactive circular dial/ring for picking the root key (C, G, D, A, E, B, F#/Gb, Db, Ab, Eb, Bb, F) + a scale toggle (`Major`, `Natural Minor`, `Pentatonic`). When changing keys, animate/highlight which notes stay the same and which single note shifts.
+- **Key Lock Toggle (separate from Key Selector):**
+  - `ON`: Dims and disables out-of-key keys so beginners can't hit dissonant clashes.
+  - `OFF`: All 25 chromatic keys stay playable while active-key notes remain visually marked.
+- **3 Scaffolding Modes:**
+  1. `Play & Hear`: Pressing a key in the lower octave triggers a full diatonic chord and lights up the individual chord tones across the two-octave strip.
+  2. `Reveal the Why` (default): Shows chord anatomy shapes/badges, note names, Roman numerals/Nashville numbers, and the live "Why" readout.
+  3. `Take Off the Wheels`: Disables one-finger chords and hides optional hint labels so users play manually across the two octaves (still optionally supporting the live readout if toggled on).
+
+### 3. Left-Hand Modifier Strip (Hardware-style buttons)
+- Quality/extension modifiers that can be toggled/held: `Minor`, `7th`, `sus4`, `9th`.
+- **Inversion Cycle button:** `Root` → `1st Inv` → `2nd Inv` (visibly shifts the lowest note up an octave on the 25-key strip so inversions are obvious spatially).
+
+### 4. Live "Why" Readout Panel (Above the Keys)
+- Displays on every chord/note press:
+  - **Chord Name + Function:** e.g., `G7` paired with `V7`
+  - **Formula:** e.g., `Root – M3 – P5 – m7`
+  - **One-line Plain-English Delta:** Explains *what just changed* when a modifier or inversion is pressed (e.g., `"Lowered the 3rd by 1 half-step → Major turned Minor"`, `"Moved root C up 1 octave → 1st Inversion"`).
+
+### 5. Essential v1 Additions
+- **Tactile Pulse / Metronome:** Simple BPM slider (60–160), `4/4` / `3/4` toggle, Play/Stop button, pulsing visual beat indicator, and a `Strum / Arp` switch so chords can be heard broken across time rather than only as a block.
+- **4-Slot Chord Progression Ribbon:** Clickable 4-slot strip (preloaded with `I – V – vi – IV` as an editable example). Clicking a slot plays that chord and highlights it; rotating the Circle of Fifths transposes the entire progression live.
+- **"Hear & Find" Ear Check Micro-Mode:** A single button that temporarily hides key labels, plays a short 2–3 note motif or tonic chord in the active key, and prompts the user to echo it or click the "home" (tonic) note on the 25-key strip. Gives gentle instant feedback and then reveals the answer.
+
+### Scope Constraints (Keep Out of v1)
+- Do NOT add a multi-track looper, drum machine, complex synth patch editor, or standard 5-line staff notation. Keep the entire app focused, responsive, and immediately playable on load.

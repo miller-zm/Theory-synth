@@ -1,0 +1,21 @@
+Some of the text is unreadable in some menus. make sure text is contrasting with background always, especially in the help menu. 
+
+In the help menu, cut evertything that is non essential for the user to know.
+
+make a section for keybinds, and let the user input whatever keybinds they want for all of the key-bound buttons. do this using a mini model of the section with keybound keys (chord buttons and keyboard keys)
+
+starting the recording automatically should start the metronome with a full measure before recording.
+
+The top corners of the keybaord are not rounded concentric with the area around it. the rounding should be uniform.
+
+by default, the progression chords should be all of the chords of the scale. So for a major scale, the default when switched to a major scale should be a 7 chord progression. for C:
+C Dm Em F G Am Bdim. This lets the player instantly see all the chords within the selected scale.
+
+I love the font of the chord readout. Make that font uniform across all of the text. 
+
+I love the colorful glowing shapes on the output screen but I am not sure about them moving every time there is a chord change. I want them to stay in place. Move them out of the output screen to right above it and scale them up a little bit. This is like a logo. make sure this is centered on the synth.
+
+Remove the faint line separating the metronome section from the progression section.
+
+Add a few more masculine color schemes. 
+

@@ -1,0 +1,22 @@
+arp and strum don't work when playing chords with single notes.
+
+Add an FX knob next to the tone knob. 
+Reverb
+Delay
+Chorus
+Filter
+Drive
+
+Twisting the knob cycles between the effects above, visible on OLED. pressing the knob selects the effect to change the amount of. twisting the knob after this changes the effect's amount (shown on OLED). pressing again locks in that amount. All effects are active.
+
+Change "tone" to "Voice"
+
+update help menu if need be
+
+move the recording volume knob down a little
+
+move the detect button down a little
+
+center the logo in between the OLED and the top bar
+
+move the metronome section down a little. Do not change the position of the OLED

@@ -1,0 +1,21 @@
+before recording the first layer, count one measure of beats that is unrecorded so that there is some time in between. Align these beats and the start of the recording with the drum beat or progresion looper if they are active. 
+
+If keys are pressed right before the recording starts and note is held after the recording starts, the notes are not recorded. They should be recorded, because all audio from the progression loop and keys should be recorded even if the initial press of the key is not within the recording.
+
+add in a drum kit in the tone dropdown. Each key is a different percussion/drum. When this is selected, the scale and chords go blank. progression goes blank too. chord guide and key lock are disabled.
+
+changing the volume gives a readout on the output screen. center this vertically and horizontally in the same text style as the tempo. center the tempo readout horizontally and vertically, too.
+
+Make all of the keys the same white color when unlit or not greyed out. Make them all the same color when greyed out too. I want the white keys and the black keys to be the same color. I also want the greyed out (inaccessible) keys to be darker and more apparent that they are greyed out.
+
+when I hold down a single note and press any of the buttons in the chord menu, the key still appears held down when I release it.
+
+Add in a feature where when you click a button, it switches key lock and all chord buttons off and starts tracking the single notes you play. While you play the notes, it tells you the scale that the notes belong to. This is useful for finding the key and scale of a song. put the button in the scale section as "find"
+
+move chord guide, key lock, and white key map toggles to the bar right above the keyboard. center them. change block, strum, and arp slider to one button that cycles between the three. 
+
+move the inversion button up next to the auto button, make the auto button in the same style as the rest of the chord buttons. make the inversion and auto buttons the same size.
+
+laptop keybaord input should extend across the first row all the way to the ' key. Q key starts the second octave still
+
+make the dials and associated menus smooth spinning.

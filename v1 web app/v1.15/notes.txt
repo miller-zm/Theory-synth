@@ -1,0 +1,16 @@
+fix logo
+
+move record buttons and volume up. move volume closer to buttons.
+
+"Progression" text should be on the same level as record and scale text.
+
+Keep a constant distance between the section labels and the nearest buttons in that section. 
+
+space out scale knobs and detect button a tiny bit. 
+
+increase size of master volume and tone knobs
+
+move block/strum/arp button to directly in between the octave buttons and the three guardrail buttons. Space out metronome section accordingly
+
+Make buttons look like old school keycaps. Do this for buttons in chords section and record section.
+

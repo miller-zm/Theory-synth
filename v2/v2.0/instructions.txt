@@ -1,0 +1,35 @@
+Update the V1.19 web synthesizer to V2.0 with ONLY the three fixes below.
+
+CRITICAL RULE: Do NOT alter existing layout coordinates, OLED outer dimensions/position, vintage keycap styling, Custom Appearance themes, logo alignment, per-layer recorded audio baking, or labels (`Master`, `Voice`, `FX`, `Click`, `Detect`, `Chord`).
+
+---
+
+### 1. Root-Key Indicator Dot Glow Must Follow Active Accent Color
+- Currently, the dot on the keyboard keys indicating the selected **Root** note always casts a hardcoded **orange hue/glow**, regardless of theme.
+- **Fix:** Replace any hardcoded orange/amber `color`, `background`, `box-shadow`, or `filter: drop-shadow(...)` on the root-key dot (and its glow pseudo-element, if any) with the active theme's **accent color CSS variable** (e.g., `var(--accent-color)`).
+- Ensure switching themes or Custom Appearance accent colors immediately updates **both** the dot fill and its outer glow.
+
+---
+
+### 2. Fix Pre-Master Clipping / Crunch on 3+ Note Chords
+Polyphony voice isolation passed, but adding 3+ notes creates crunch that persists even when `Master` volume is lowered. Apply all three gain-staging fixes:
+
+1. **Lower Per-Voice Gain for Clean Polyphony Headroom:**
+   - Drop each individual synth voice's peak gain to **`0.18–0.22`** (instead of `0.5–1.0`) before summing into the shared bus.
+   - That way, even stacking 4–5 simultaneous notes stays safely under `1.0` (`0 dBFS`) before reaching any FX, compressor, or `Master` node.
+
+2. **Audit & Bypass `Drive` / `Compressor` at Default:**
+   - Verify the **`Drive`** (`WaveShaperNode`) is completely **bypassed / dry** when `Drive` is `0%`. Do not leave a soft-clip curve active in series when the knob is at zero.
+   - Check the **`DynamicsCompressorNode`** on the master bus: either raise the threshold to `-3 dB` with a gentle ratio (`2:1`) and slower attack, or place it strictly **after** the lowered voice summing gain so normal triads and 7th chords never pump or distort.
+
+3. **Keep Master Output Volume Balanced:**
+   - Because lowering per-voice gain reduces overall loudness slightly, add a clean **post-FX makeup gain** *only* if needed—making sure the signal stays strictly below `1.0` (`0 dBFS`) when holding a 5-note chord at full velocity.
+
+---
+
+### 3. Fix Vectorscope Ghosting / Discolored Oval Residue on the OLED
+- After displaying a wave, the XY/Lissajous vectorscope leaves a faint, slightly discolored oval burn-in where the wave used to be.
+- **Cause:** Incomplete canvas clearing—using `destination-out` (or a low-opacity black fill) leaves tiny sub-pixel alpha values (e.g., `0.01–0.05`) that never mathematically reach `0` in 8-bit canvas buffers, creating permanent ghost residue that tints the OLED background.
+- **Fix:**
+  - Inside the `requestAnimationFrame` loop, whenever the signal falls below the **silence/idle threshold** (e.g., peak amplitude `< 0.002` for ~15–20 consecutive frames), call **`ctx.clearRect(0, 0, canvas.width, canvas.height)`** to wipe the canvas completely clean.
+  - While active, either track a short rolling ring buffer of recent frames and redraw with **`clearRect()` every frame** (zero ghosting, crispest look across all OLED background colors), **or** keep a clean trail that periodically resets any pixels whose alpha decays below a threshold and strictly avoids filling with opaque black (`rgba(0, 0, 0, ...)`).

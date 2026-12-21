@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Archives & temporary files
+*.zip
+*.log
+*.tmp
+*.swp
+*~
+
+# Test / verification artifacts
+verify_*.html

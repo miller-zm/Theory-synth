@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V1.8</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="chassis" id="chassis" aria-label="Two-Octave Theory Instrument V1.8">
+    <span class="screw screw-tl" aria-hidden="true"></span>
+    <span class="screw screw-tr" aria-hidden="true"></span>
+    <span class="screw screw-bl" aria-hidden="true"></span>
+    <span class="screw screw-br" aria-hidden="true"></span>
+
+    <!-- TOP HARDWARE BAR -->
+    <header class="topbar">
+      <div class="version-only">V1.8</div>
+
+      <div class="topbar-right">
+        <button class="hw-mini-btn help-btn" id="helpOpenBtn" title="Open instrument guide &amp; help">Help</button>
+
+        <div class="status-pill" id="midiStatus">
+          <span class="pill-dot"></span>
+          <span id="midiStatusText">MIDI ready</span>
+        </div>
+
+        <label class="vol-control" title="Master Volume">
+          <span class="vol-label">VOL</span>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.72" />
+        </label>
+      </div>
+    </header>
+
+    <!-- UPPER DECK -->
+    <section class="upper-deck">
+
+      <!-- Left Module: SCALE -->
+      <div class="panel scale-panel" id="scalePanel">
+        <div class="panel-head">
+          <span class="panel-title">SCALE</span>
+          <button class="hw-mini-btn find-btn" id="findScaleBtn" aria-pressed="false" title="Detect scale and key from notes you play">
+            <span class="find-dot"></span>
+            <span>Find</span>
+          </button>
+        </div>
+
+        <div class="dual-knobs">
+          <div class="rotary-dial med" id="rootDial" role="slider" aria-label="Scale root rotary dial" tabindex="0">
+            <span class="dial-cap">
+              <span class="dial-indicator" id="rootDialIndicator"></span>
+            </span>
+          </div>
+
+          <div class="rotary-dial med" id="scaleTypeDial" role="slider" aria-label="Scale type rotary dial" tabindex="0">
+            <span class="dial-cap">
+              <span class="dial-indicator" id="scaleTypeDialIndicator"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Recessed OLED Screen + Frameless Left-Aligned Progression Controls -->
+      <div class="center-stack">
+        <div class="oled-panel" id="whyPanel" aria-live="polite">
+          <span class="glass-sheen" aria-hidden="true"></span>
+
+          <div class="oled-content" id="oledContent">
+            <div class="oled-top">
+              <div class="oled-chord-group">
+                <span class="oled-chord-name" id="readoutName">C</span>
+                <span class="oled-func-badge" id="readoutRoman">I</span>
+              </div>
+              <div class="legend-mini" aria-label="Colorblind-safe legend">
+                <span class="role-root">●</span>
+                <span class="role-third">▲</span>
+                <span class="role-fifth">◆</span>
+                <span class="role-ext">○</span>
+                <span class="role-other">■</span>
+              </div>
+              <span class="oled-scale-perm" id="permScaleReadout">C Major</span>
+            </div>
+
+            <div class="oled-formula" id="readoutFormula">
+              <span class="formula-chip role-root"><span class="sym">●</span> Root <strong>C</strong></span>
+              <span class="formula-sep">–</span>
+              <span class="formula-chip role-third"><span class="sym">▲</span> M3 <strong>E</strong></span>
+              <span class="formula-sep">–</span>
+              <span class="formula-chip role-fifth"><span class="sym">◆</span> P5 <strong>G</strong></span>
+            </div>
+
+            <div class="oled-prog-strip" id="oledProgStrip"></div>
+          </div>
+
+          <!-- Partial-Arc Circle of Fifths Pop-up -->
+          <div class="oled-overlay cof-arc-popup hidden" id="cofPopup" aria-hidden="true">
+            <div class="cof-arc-track" id="cofArcTrack"></div>
+          </div>
+
+          <!-- Shared Vertical Rolodex Pop-up (Scale Type, Tone, Metronome Style) -->
+          <div class="oled-overlay rolodex-popup hidden" id="rolodexPopup" aria-hidden="true">
+            <div class="rolodex-list" id="rolodexList"></div>
+          </div>
+
+          <!-- Unified Centered Temporary Readout Overlay (VOL / DRUM VOL / LOOP VOL / TEMPO) -->
+          <div class="oled-overlay metric-popup hidden" id="metricPopup" aria-hidden="true">
+            <span class="metric-pop-label" id="metricPopupLabel">TEMPO</span>
+            <span class="metric-pop-num" id="metricPopupNum">96</span>
+            <span class="metric-pop-unit" id="metricPopupUnit">BPM</span>
+          </div>
+
+          <!-- Live Scale Finder Overlay -->
+          <div class="oled-overlay finder-popup hidden" id="finderPopup" aria-hidden="true">
+            <div class="finder-head">
+              <span class="finder-tag">SCALE FINDER</span>
+              <span class="finder-notes" id="finderNotes">Play notes…</span>
+            </div>
+            <div class="finder-matches" id="finderMatches">
+              Play single notes on the keyboard to detect matching keys &amp; scales.
+            </div>
+          </div>
+
+          <!-- Count-In Overlay -->
+          <div class="oled-overlay metric-popup hidden" id="countInPopup" aria-hidden="true">
+            <span class="metric-pop-label">COUNT IN</span>
+            <span class="metric-pop-num count-num" id="countInNum">1</span>
+            <span class="metric-pop-unit" id="countInUnit">/ 4</span>
+          </div>
+        </div>
+
+        <!-- Frameless, Borderless Progression Controls flush LEFT (no label, no blue slot text!) -->
+        <div class="prog-bare" id="progressionPanel">
+          <div class="rotary-dial encoder" id="progEncoder" role="slider" aria-label="Progression push encoder knob" tabindex="0" title="Drag to pick chord or (blank); click to lock and advance">
+            <span class="dial-cap">
+              <span class="dial-indicator" id="progEncoderIndicator"></span>
+            </span>
+          </div>
+
+          <button class="mini-btn loop-btn icon-only" id="progLoopBtn" aria-pressed="false" title="Start / Stop progression loop" aria-label="Start or stop progression loop">▶</button>
+        </div>
+      </div>
+
+      <!-- Compact Record / Loop Bay (with dedicated Loop Volume slider!) -->
+      <div class="panel looper-panel">
+        <div class="panel-head compact">
+          <span class="panel-title">LOOP</span>
+          <div class="looper-status">
+            <span class="looper-led" id="looperLed" aria-hidden="true"></span>
+            <span class="looper-layers" id="looperLayerBadge">L0</span>
+          </div>
+        </div>
+
+        <div class="looper-grid">
+          <button class="looper-btn rec" id="loopRecBtn" title="Record / Stop &amp; Loop / Overdub">
+            <span class="l-sym">●</span>
+          </button>
+          <button class="looper-btn play" id="loopPlayStopBtn" title="Stop or Play from start">
+            <span class="l-sym" id="loopPlaySym">▶</span>
+          </button>
+          <button class="looper-btn undo" id="loopUndoBtn" title="Delete last recorded layer">
+            <span class="l-sym">↶</span>
+          </button>
+          <button class="looper-btn clear" id="loopClearBtn" title="Delete all layers and stop">
+            <span class="l-sym">✕</span>
+          </button>
+        </div>
+
+        <div class="looper-vol-row">
+          <span class="bpm-label">VOL</span>
+          <input type="range" id="loopVolumeSlider" min="0" max="1" step="0.01" value="0.8" />
+        </div>
+
+        <div class="looper-bar-track">
+          <div class="looper-bar-fill" id="looperProgressBar"></div>
+        </div>
+      </div>
+
+      <!-- Right Module: METRONOME + Side-by-Side Unlabeled Tone & Metronome Style Knobs -->
+      <div class="right-stack">
+        <div class="panel pulse-panel">
+          <div class="panel-head compact">
+            <span class="panel-title">METRONOME</span>
+            <div class="beat-dots" id="beatDots" aria-hidden="true"></div>
+          </div>
+
+          <div class="pulse-row">
+            <button class="hw-action-btn" id="metroToggleBtn" aria-pressed="false">
+              <span class="play-icon" id="metroIcon">▶</span>
+              <span id="metroBtnLabel">Start</span>
+            </button>
+            <div class="meter-switch" role="group" aria-label="Time signature">
+              <button class="meter-btn active" data-meter="4">4/4</button>
+              <button class="meter-btn" data-meter="3">3/4</button>
+            </div>
+          </div>
+
+          <div class="bpm-row">
+            <span class="bpm-label">BPM</span>
+            <input type="range" id="bpmSlider" min="30" max="200" value="96" />
+            <button class="mini-btn tap-btn" id="tapTempoBtn" title="Tap repeatedly to set BPM">Tap</button>
+          </div>
+
+          <div class="drum-vol-row">
+            <span class="bpm-label">VOL</span>
+            <input type="range" id="drumVolumeSlider" min="0" max="1" step="0.01" value="0.78" />
+          </div>
+        </div>
+
+        <!-- Two Side-by-Side Unlabeled Rotary Knobs (Tone & Metronome Style) -->
+        <div class="panel dual-select-panel">
+          <div class="rotary-dial knob-sm" id="toneDial" role="slider" aria-label="Tone preset rotary dial" tabindex="0">
+            <span class="dial-cap">
+              <span class="dial-indicator" id="toneDialIndicator"></span>
+            </span>
+          </div>
+
+          <div class="rotary-dial knob-sm" id="drumStyleDial" role="slider" aria-label="Metronome style rotary dial" tabindex="0">
+            <span class="dial-cap">
+              <span class="dial-indicator" id="drumStyleDialIndicator"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- LOWER DECK: FULL-AREA CHORDS + 24-KEY UNIFIED WHITE KEYBED -->
+    <section class="lower-deck">
+
+      <aside class="modifier-strip" id="chordsPanel" aria-label="Chords">
+        <div class="chord-grid full-fill" id="chordGrid">
+          <button class="chord-btn" id="autoModeBtn" aria-pressed="false" title="Auto diatonic triads">
+            <span class="mod-led"></span>
+            <span class="mod-name small-lbl">Auto</span>
+          </button>
+          <button class="chord-btn" id="inversionBtn" aria-label="Cycle Chord Inversion" title="Cycle inversion">
+            <span class="inv-dots" id="invDots" aria-hidden="true">
+              <i class="active"></i><i></i><i></i>
+            </span>
+            <span class="mod-name small-lbl" id="inversionLabel">Root</span>
+          </button>
+
+          <button class="chord-btn chord-type-btn" data-chord="major" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">M</span>
+          </button>
+          <button class="chord-btn chord-type-btn" data-chord="minor" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">m</span>
+          </button>
+          <button class="chord-btn chord-type-btn" data-chord="dim" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">°</span>
+          </button>
+          <button class="chord-btn chord-type-btn" data-chord="seventh" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">7</span>
+          </button>
+          <button class="chord-btn chord-type-btn" data-chord="ninth" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">9</span>
+          </button>
+          <button class="chord-btn chord-type-btn" data-chord="sus4" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">sus4</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="keyboard-bay">
+        <div class="keyboard-meta">
+          <div class="octave-controls">
+            <button class="oct-btn" id="octDownBtn" title="Shift down one octave">- Oct</button>
+            <span class="oct-range-badge" id="octRangeBadge">C3–B4</span>
+            <button class="oct-btn" id="octUpBtn" title="Shift up one octave">+ Oct</button>
+          </div>
+
+          <div class="center-toggles">
+            <button class="hw-toggle guide active" id="chordGuideBtn" aria-pressed="true" title="Highlight roots whose chords fit inside the active scale">
+              <span class="dot"></span>
+              <span>Chord Guide</span>
+            </button>
+            <button class="hw-toggle active" id="keyLockBtn" aria-pressed="true" title="Lock out-of-key notes">
+              <span class="dot"></span>
+              <span>Key Lock</span>
+            </button>
+            <button class="hw-toggle subtle" id="whiteKeyMapBtn" aria-pressed="false" title="Map active scale onto lower row only">
+              <span class="dot"></span>
+              <span>White-Key Map</span>
+            </button>
+          </div>
+
+          <button class="feel-cycle-btn" id="feelCycleBtn" title="Cycle playback feel: Block → Strum → Arp">
+            <span id="feelCycleLabel">Block</span>
+          </button>
+        </div>
+        <div class="keyboard" id="keyboard" role="application" aria-label="24-key linear keyboard"></div>
+      </div>
+
+    </section>
+
+    <!-- BUILT-IN HELP MODAL -->
+    <div class="help-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="help-card">
+        <div class="help-header">
+          <h2 id="helpTitle">Instrument V1.8 — Guide</h2>
+          <button class="hw-mini-btn" id="helpCloseBtn">Close</button>
+        </div>
+        <div class="help-grid">
+          <div class="help-item">
+            <h3>Scale</h3>
+            <p>Drag the top knob to pick the root key (Circle of Fifths arc). Drag the bottom knob to cycle 7 scales in a vertical Rolodex. Click <strong>Find</strong> to detect matching keys/scales from the notes you play.</p>
+          </div>
+          <div class="help-item">
+            <h3>Chords</h3>
+            <p>Toggle <strong>Auto</strong> for diatonic triads from the active scale, or combine <strong>M, m, °, 7, 9, sus4</strong>. <strong>Root/1st/2nd</strong> cycles inversions. Switching chord buttons while holding a key re-voices live with no cutoff.</p>
+          </div>
+          <div class="help-item">
+            <h3>Progression Encoder</h3>
+            <p>Drag the push-encoder knob beneath the OLED screen to select a chord (or <strong>(blank)</strong> to end the loop). Click the knob to lock and advance up to 10 slots. Click <strong>▶ / ■</strong> to loop.</p>
+          </div>
+          <div class="help-item">
+            <h3>Metronome</h3>
+            <p>Set tempo (30–200 BPM) with the slider or <strong>Tap</strong> button, switch <strong>4/4</strong> or <strong>3/4</strong>, and adjust dedicated metronome <strong>VOL</strong>.</p>
+          </div>
+          <div class="help-item">
+            <h3>Tone &amp; Style Knobs</h3>
+            <p>Two unlabeled knobs below the metronome: left knob spins through <strong>11 synth tones + Drum Kit</strong>; right knob spins through <strong>7 metronome/drum patterns</strong>. Both display a vertical Rolodex on the OLED.</p>
+          </div>
+          <div class="help-item">
+            <h3>Record / Loop</h3>
+            <p><strong>●</strong> starts a 1-measure count-in (4+ beats aligned to beat 1 when metronome/loop is active), records Layer 1, loops, and overdubs. <strong>■/▶</strong> stops/plays from start. <strong>↶</strong> deletes last layer. <strong>✕</strong> clears all. Includes dedicated loop <strong>VOL</strong>.</p>
+          </div>
+          <div class="help-item">
+            <h3>Keyboard Bar</h3>
+            <p><strong>Chord Guide</strong> lights roots whose chords stay in key. <strong>Key Lock</strong> disables out-of-key notes. <strong>White-Key Map</strong> maps the scale to the lower row. Use <strong>- / + Oct</strong> and cycle <strong>Block / Strum / Arp</strong>.</p>
+          </div>
+          <div class="help-item">
+            <h3>Keys &amp; MIDI</h3>
+            <p>Laptop keys: lower row runs <strong>Z–'</strong> continuously; <strong>Q–U</strong> starts the second octave. Plug in any USB MIDI keyboard for automatic plug-and-play input. Tuned strictly to <strong>A4 = 440 Hz</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="src/theory.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/midi.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

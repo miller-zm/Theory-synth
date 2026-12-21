@@ -1,0 +1,38 @@
+Update the v1 web emulator to v2 with the following bug fixes, UX cleanups, and new features:
+
+### 1. Audio & Playback Fixes
+- **Sustain chords while held:** Hold all notes of a chord/note continuously for as long as the key/button is pressed down (`pointerdown` / `keydown` triggers `triggerAttack`, and `pointerup` / `pointerleave` / `keyup` triggers `triggerRelease`). Handle touch and mouse release reliably so notes never get stuck.
+- **Continuous Arpeggiator:** When `Arp` mode is active, keep cycling through the held chord's notes continuously for as long as the key/button is held down. Stop immediately on release.
+- **Fix Major/Minor chord interval bugs (critical):**
+  - Playing a **major 6th** (`vi` in Minor? or M6 interval) is currently outputting minor 6th notes, and the **3rd** is inverted/wrong. Audit the entire interval/chord calculation table (semitone offsets from root):
+    - Major triad (`M`): `[0, 4, 7]`
+    - Minor triad (`m`): `[0, 3, 7]`
+    - Dominant 7th (`7`): `[0, 4, 7, 10]` (and Major 7th if diatonic context applies: `[0, 4, 7, 11]`)
+    - Major 9th / Add9 (`9`): `[0, 4, 7, 10, 14]` (or `[0, 4, 7, 14]`)
+    - Suspended 4th (`sus4`): `[0, 5, 7]`
+    - Major 6th interval = `9` semitones; Minor 6th interval = `8` semitones; Major 3rd = `4` semitones; Minor 3rd = `3` semitones.
+  - Double-check all diatonic chord qualities in Major (`I, ii, iii, IV, V, vi, vii°`) and Natural Minor (`i, ii°, III, iv, v, VI, VII`).
+
+### 2. Simplify Modes & Chord Controls
+- **Rename "MODIFIERS" section to "CHORDS".**
+- **Remove the "Clear" button.**
+- **Make `M` (Major) a selectable chord button:** When **no** chord button is selected, pressing any key plays a **single note**. Selecting a chord button builds a chord from that root note.
+- **Replace/simplify the Chord Button Labels (remove all sublabels):**
+  - Exact button labels: `M`, `m`, `7`, `9`, `sus4`
+- **Inversion button cleanup:** Remove all sublabels from the inversion button and reduce its size to be more compact.
+- **Differentiate the 2 core modes clearly (remove redundant 3rd mode since "no chord selected = manual play"):**
+  - `Play & Hear`: Minimal UI — hides chord anatomy badges, formulas, Roman numerals, and the "Why" readout so users can focus purely on listening and playing.
+  - `Reveal the Why`: Shows chord anatomy shapes/badges on the keys, note names, Roman numerals/Nashville numbers, and the live "Why" readout.
+
+### 3. Key Selector, Scales & Transposition
+- **Fix Circle of Fifths focus bug:** Remove the default browser blue outline/focus box that appears around the cursor/element when clicking the Circle of Fifths SVG/buttons (`outline: none; user-select: none; -webkit-tap-highlight-color: transparent;` and handle `:focus-visible` cleanly if needed).
+- **Make Pentatonic a separate toggle:** Change the scale controls to:
+  - Scale base: `Major` / `Minor`
+  - Toggle: `Pentatonic` (`ON` / `OFF`) so users can play **Major Pentatonic** or **Minor Pentatonic**.
+- **Add Octave Shift buttons (`-` / `+` Oct):** Allow shifting the 25-key keyboard down or up by octaves (e.g., range `C1–C3` up to `C5–C7`), displaying the current octave range clearly.
+- **Add "White-Key Map" (Transpose to C Major) guardrail toggle:**
+  - `ON`: Maps the currently selected key's diatonic notes onto the **white keys only** (so major scales use no black keys, functioning like a simple transpose), while still displaying the **true sounding note names** (e.g., `G, A, B, C, D, E, F#`) in the readout/key labels so the user knows it's transposed.
+  - `OFF`: Shows the real physical layout with black keys active for that key.
+
+### 4. Ear Check ("Hear & Find") Fix
+- Add a clear **`Exit Ear Check`** button that becomes available as soon as the user successfully completes at least one round (returning cleanly to the main instrument view and restoring key labels).

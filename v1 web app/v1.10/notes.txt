@@ -1,0 +1,21 @@
+Center all volume readouts horizontally and vertically on the output screen. Time signature too.
+
+remove "volume" and "%" from volume readouts
+
+Change "Prog." to "Prog". Change "Prog Vol" to "Vol"
+
+Move recording progress bar to the output screen, showing up only when recording or in playback.
+
+change chord guide, key lock, and white key map to three symbols that communicate the function. When each is pressed, display on the output screen what happened. for example, "chord guide on" "chord guide off".
+
+For the block/strum/arp button, make it a single button with one symbol to communicate, and display on the output screen.
+
+Enlarge everything to make the synth fit perfectly on my 14 inch macbook pro 2023 on chrome. Add a full-screen option too and make sure that fits perfectly too.
+
+Style everything in a nice pastel purple palette. keep the keyboard the same color.
+
+Move the progression section above the metronome section and move the output screen down into the center of the area above the keyboard.
+
+When the knobs are turned, the output screen jumps from selection to selection. I want it to be a smooth transition like I am scrolling. This goes for all of the knobs.
+
+For the rolodex readouts, I do not like the blue. Remove the lines on the top and bottom of the selection and make the text orange instead. 

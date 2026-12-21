@@ -1,0 +1,57 @@
+Update the V1.18 web synthesizer into V1.19 with the audio routing, recording-layer isolation, filter, polyphony/gain-staging, guardrail, and OLED oscilloscope updates below.
+
+CRITICAL RULE: Keep the OLED screen at the exact same outer dimensions and position. Do NOT alter existing V1.18 layout coordinates, vintage keycap styling, Custom Appearance themes, logo alignment, or labels (`Master`, `Voice`, `FX`, `Click`, `Detect`, `Chord`).
+
+---
+
+### 1. New 4th Guardrail Toggle: Scale Key Highlight (Symbol Only)
+- Add a **4th toggle button** to the guardrail icon group in the keybed header bar.
+- **Icon only (no text)** matching the visual style and sizing of the other three guardrail buttons (`Chord Guide`, `Key Lock`, `White-Key Map`).
+- **Behavior:** When toggled on, all keys belonging to the currently selected **Root + Scale** light up **white** (subtle white key-top / LED glow across the keybed) so the user can see the full scale at a glance.
+- **Centering:** Place it next to the existing three guardrail icons and **re-center the 4-button group** horizontally in its header slot over the keyboard.
+
+---
+
+### 2. Per-Layer Audio Baking for Recorded Layers (`Record` Section)
+- Right now, changing the `Voice` or `FX` knobs retroactively alters previously recorded layers during playback.
+- **Fix:** Each recorded layer must **bake/capture its own audio independently** (e.g., via `MediaRecorder` / `OfflineAudioContext` / per-layer audio buffer capture taken post-Voice and post-FX, *pre-`Master`*):
+  - If a layer is recorded with **Rhodes + Delay + Reverb**, playing it back must **always sound like Rhodes + Delay + Reverb**—even if the user later switches the live keyboard to **Sine** or turns all FX off.
+  - Each layer stores and plays back its own independent baked audio clip, controlled by the **`Record` playback `Vol` knob** and routed **directly to `Master`** (bypassing the live `FX` bus so live effects are not applied twice).
+
+---
+
+### 3. Fix the `Filter` Effect
+- Audit and fix the **`Filter`** node inside the live `FX` chain so turning its amount (0–100%) produces an **immediately audible low-pass sweep** (e.g., mapping 0% → fully open ~18–20 kHz, and 100% → warm muffled cutoff ~200–350 Hz on a **logarithmic curve** with a subtle resonance `Q` around `1.5–2.5` so the sweep feels musical instead of barely noticeable).
+- Verify that the `Filter` node is actually connected in series in the active signal path between the voices and the master output.
+
+---
+
+### 4. Fix Major-Chord Dissonance & Volume Drop (Polyphony / Gain Staging)
+- Playing a single note rings out loud and clear, but adding a second note (even a consonant 3rd or 5th) sounds muddy/dissonant and noticeably quieter.
+- **Diagnose and fix all likely Web Audio culprits:**
+  1. **Compressor / Limiter Pumping:** Check if a `DynamicsCompressorNode` or soft clipper on the master bus is over-reacting as soon as two oscillators sum together—relax the threshold/ratio (or reduce per-voice gain headroom) so chords never duck or squash when a second note enters.
+  2. **Destructive Phase / Excessive Gain & Clipping:** Give each individual synth voice clean headroom (e.g., scale per-voice oscillator gain around `0.25–0.32` instead of `0.8–1.0`) so summing 3–5 notes never clips into intermodulation distortion (which sounds like dissonance even on pure major thirds and fifths).
+  3. **Voice Architecture / Shared Filter or Envelope Bugs:** Ensure each simultaneous note spawns its own clean, independent oscillator/envelope path (not accidentally sharing or overwriting one active node's frequency/gain envelope) and check that `Drive` at 0% is completely bypassed/clean rather than adding unintended saturation to summed chords.
+- **Result:** Single notes and multi-note chords (major triads, 7ths, 9ths) should ring out cleanly, in tune, and with natural balanced volume.
+
+---
+
+### 5. `Master` Volume Controls Everything
+- Route **all four audio sources** through the **`Master` volume** gain node before `audioContext.destination`:
+  - **Live Keyboard** → Live `FX` Chain → **`Master`**
+  - **Chord Progression** → Live `FX` Chain → **`Master`**
+  - **Recorded Layers (baked audio)** → `Record Vol` → **`Master`** *(skip live `FX`)*
+  - **Metronome Click** → `Metronome Vol` → **`Master`** *(skip live `FX` so clicks never get washed out by Reverb/Delay)*
+- Turning `Master` to `0%` must completely silence **all** sound from the synth.
+
+---
+
+### 6. OLED Screen Update: Live Oscilloscope + Repositioned Scale Readout
+- **Keep the OLED's outer dimensions and position unchanged.**
+- **Right Side — Live Oscilloscope (Accent Color):**
+  - Place a compact live waveform oscilloscope (`AnalyserNode` + HTML `<canvas>`) occupying the **right side** of the OLED above the chord tiles.
+  - Draw the waveform trace in the active theme's **accent color** with a subtle flat center hairline when idle.
+  - Tap the `AnalyserNode` **post-`FX`** (after `Reverb`, `Delay`, `Chorus`, `Filter`, `Drive`) so users visually see `Drive`, `Filter`, and tails affect the wave in real time.
+- **Left Side — Move Scale Readout & Rebalance Spacing:**
+  - Move the **scale name readout** (e.g., `C Major`) from the **top-right corner** down to the **bottom-left**, sitting comfortably just above the progression/chord row.
+  - Space out the active chord readout, note badges, and scale label evenly on the **left side** so nothing feels cramped or overlaps the oscilloscope on the right.

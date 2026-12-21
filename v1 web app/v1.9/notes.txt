@@ -1,0 +1,7 @@
+Add in a volume knob for the progression loop.
+
+Add all information possible (that is relevant to the user) to the help menu. This includes all keybinds. Do not worry about the space it takes up, make the help menu either multiple pages or scrollable.
+
+Center the output screen on the entire setup. move the recording section to the left of the output screen. remove the version number from the top left corner and the line separating the top bar.
+
+Find a place to add in a speaker (purely aesthetic)

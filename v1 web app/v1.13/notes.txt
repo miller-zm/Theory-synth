@@ -1,0 +1,26 @@
+center logo vertically between the top bar and the output screen
+
+center the three buttons including key lock on the keyboard.
+
+change the green rhombus symbol to a pentagon
+
+when I play a 9 chord using single notes, it does not register as a 9 chord. The 9 key does not light up as the correct color and shape when played with this chord.
+
+Fix 7, 9, and sus4 for auto mode.
+
+Add small, non invasive section labels above each section that has buttons. Make sure the text is always contrasting with the chassis color. 
+Scale
+Metronome
+Progression
+Record
+Chords
+
+
+The tone knob should not be in the same area as the metronome. move it to the top bar next to master volume.
+
+Center the metronome play and tap buttons under metronome label
+
+Move recording playback volume to underneath the recording buttons\
+
+Decrease the size of the scale knob
+

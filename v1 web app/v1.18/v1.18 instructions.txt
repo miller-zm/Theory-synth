@@ -1,0 +1,46 @@
+Update the V1.17 web synthesizer into V1.18 with the audio logic, top-bar FX control, label, Help menu, and spacing changes below.
+
+CRITICAL RULE: Do NOT alter the position of the OLED output screen, and do NOT break any existing V1.17 functionality, keycap styling, Custom Appearance themes, or labels (`Master`, `Click`, `Detect`, `Chord`).
+
+---
+
+### 1. Fix `Arp` and `Strum` for Single-Note Chords
+- Previously, `Arp` and `Strum` only worked on preset/button-triggered chords.
+- Update the note-trigger / voice-dispatch logic so that whenever **multiple individual keys are held or played together as a chord** (via computer keyboard, mouse, or MIDI) while **`Strum`** or **`Arp`** mode is active, the synth actually strums or arpeggiates those active held notes instead of playing them as a flat block.
+  - **`Strum`:** Trigger the held chord notes with a slight ascending stagger delay.
+  - **`Arp`:** Cycle through the currently held notes in ascending pitch order in sync with the active timing/tempo.
+  - **`Block`:** Continue playing all notes simultaneously.
+
+---
+
+### 2. Top Bar: Rename `Tone` → `Voice` & Add `FX` Push-Encoder
+- **Rename `Tone` to `Voice`** (keep its existing patch/sound-selection behavior).
+- **Add a new `FX` push-encoder knob** right next to `Voice` in the top bar, matching the exact **size, ring-free style, static upright label, and dynamic metal theme** of `Master` and `Voice`.
+- **Two-state push-encoder interaction for `FX`:**
+  1. **Browse Mode (default):** Twisting the `FX` knob cycles through the 5 effects in order:
+     - **`Reverb`**
+     - **`Delay`**
+     - **`Chorus`**
+     - **`Filter`**
+     - **`Drive`**
+     - Display the currently highlighted effect name clearly on the **OLED screen**.
+  2. **Edit Amount Mode (after pressing the knob once):** Pressing the `FX` knob selects the current effect so twisting the knob adjusts that effect's **amount (0–100%)**, with the live percentage/bar shown on the **OLED screen**.
+  3. **Lock & Return (pressing again):** Pressing the `FX` knob again locks in that effect's amount and returns to Browse Mode.
+- **Audio Signal Path:** Ensure **all 5 effects are active simultaneously** in the audio chain (each contributing according to its current saved amount, with safe master-bus limiting/soft-clipping so stacking them never distorts harshly).
+
+---
+
+### 3. Update the `HELP` Menu
+- Update the `HELP` menu documentation to reflect:
+  - **`Voice`** (formerly `Tone`) selects the keyboard sound/patch.
+  - **`FX`** knob instructions: *twist to cycle (`Reverb`, `Delay`, `Chorus`, `Filter`, `Drive`), press to adjust amount, twist to set level, press again to lock.*
+  - Updated note on **`Block / Strum / Arp`** clarifying that `Strum` and `Arp` now apply to both chord buttons and manually played multi-note chords.
+
+---
+
+### 4. Exact Spacing & Alignment Tweaks (Keep OLED Stationary)
+- **Do NOT move the OLED output screen.**
+- **Logo vertical centering:** Center the 5-shape glowing logo **vertically in the space between the bottom edge of the top bar and the top edge of the OLED screen** (while keeping it horizontally centered and preserving all V1.17 shape sizes and bottom-edge alignment).
+- **`Record` section:** Move the **`Record` playback volume (`Vol`) knob** down slightly for cleaner breathing room beneath the keycap buttons.
+- **`Scale` section:** Move the **`Detect`** button down slightly so it has a bit more space below the `Scale` knob.
+- **`Metronome` section:** Shift the entire **`Metronome` section** down slightly to balance the right-hand column vertically.

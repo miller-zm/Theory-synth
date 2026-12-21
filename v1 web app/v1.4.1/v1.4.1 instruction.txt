@@ -1,0 +1,46 @@
+Perform a purely visual/aesthetic overhaul on the existing V1.4 web app so it looks like a real, physical, Dieter Rams / Teenage Engineering–inspired hardware synthesizer rather than a web app. Do NOT change any functionality, state logic, audio routing, or fixed section dimensions.
+
+### 1. Chassis Material & Enclosure Depth
+- Replace flat gray CSS backgrounds on the main body and panels with a **warm anodized aluminum / matte putty finish** (`#E5E2DA` to `#DCD8CE` subtle linear gradient + a faint inline SVG noise/grain overlay at ~2–3% opacity so the surface reads like real powder-coated metal or matte ABS plastic).
+- Give the outer chassis a crisp **beveled perimeter**: a 1px bright top/left specular edge (`rgba(255,255,255,0.7)`), a darker bottom/right rim shadow (`rgba(0,0,0,0.18)`), and a subtle grounded drop shadow under the entire unit.
+- Add **four subtle recessed Phillips/hex corner screws** on the outer corners of the enclosure using pure CSS radial gradients/shadows.
+- Give each sub-panel (`SCALE`, `PROGRESSION`, `CHORDS`, `DRUM BEAT`, `TONE`, and the keybed bay) a crisp **1px milled groove border** (`box-shadow: inset 0 1px 2px rgba(0,0,0,0.12), 0 1px 0 rgba(255,255,255,0.8)`).
+
+### 2. Silk-Screened Chassis Typography
+- Make all static chassis labels (`SCALE`, `PROGRESSION`, `CHORDS`, `DRUM BEAT`, `TONE`, `BPM`, `VOL`, `V1.4`) look like **sharp, matte ink silk-screened onto the enclosure**—slightly muted charcoal (`#3A3A38`), tight uppercase tracking, and a subtle `text-shadow: 0 1px 0 rgba(255,255,255,0.7)` so it feels embedded on the surface.
+
+### 3. Realistic Recessed OLED Output Screen
+- Style the output display container like a **recessed dark-tinted glass window**: deep bezel cavity (`box-shadow: inset 0 4px 12px rgba(0,0,0,0.85), inset 0 0 0 2px #1B1C1E, 0 1px 0 rgba(255,255,255,0.6)`).
+- Add a faint **diagonal glass glare sheen** (`linear-gradient(125deg, rgba(255,255,255,0.06) 0%, transparent 40%)`) over the screen layer (`pointer-events: none`) and a subtle dark pixel-grid texture so the readout floats inside real glass.
+- Give active text/badges inside the screen (`B°`, `vii°`, legend icons, chord chips) a crisp, luminous **OLED phosphor glow** (`text-shadow` / faint `box-shadow` bloom).
+
+### 4. Brushed-Metal Rotary Dials (`Scale` & `Progression`)
+- Upgrade all rotary dials to look like **machined, brushed-aluminum hardware knobs**:
+  - Multi-stop `conic-gradient` for a radial brushed-metal cap.
+  - Crisp **knurled/fluted outer skirt** using a subtle repeating conic or radial gradient edge.
+  - Realistic **angled cast shadow** projecting down-right onto the chassis (`box-shadow: 6px 8px 12px rgba(0,0,0,0.22), 2px 3px 4px rgba(0,0,0,0.18), inset 0 1px 2px rgba(255,255,255,0.9)`).
+  - Style the orange position indicator as a **recessed painted notch** with a tiny inner shadow.
+
+### 5. Mechanical Tactile Buttons, Switches & Dropdowns
+- **Top bar toggles, `CHORDS` square buttons (`M`, `m`, `°`, `7`, `9`, `sus4`), `Start`, `Reset`, `Loop`, `- Oct`/`+ Oct`:**
+  - Style like **molded, matte PBT/silicone keycaps**: subtle concave/beveled top gradient, thick 2–3px bottom lip/skirt, crisp directional drop shadow, and **embossed/debossed lettering** (`text-shadow: 0 1px 0 rgba(255,255,255,0.8)`).
+  - On `:active` / pressed state, physically depress them (`transform: translateY(1.5px)`) and collapse the bottom lip shadow so they feel genuinely clickable.
+- **LED indicator pips** (on `Chord Guide`, `Key Lock`, `White-Key Map`, `MIDI ready`, chord buttons, drum beat dots):
+  - Make them look like **tiny recessed translucent domes** with a bright white specular pinpoint, a soft inner bezel, and a diffused radial glow halo radiating onto the surrounding chassis when lit.
+- **Sliders (`VOL`, `BPM`):**
+  - Deepen the track into a **recessed physical slot** (`box-shadow: inset 0 2px 4px rgba(0,0,0,0.35)`).
+  - Give the orange slider cap a **machined thumb-notch grip** and soft cast shadow onto the track.
+- **Dropdowns (`DRUM BEAT`, `TONE`):**
+  - Style as **recessed selector windows** with a subtle inner bevel, matte dark arrow indicator, and embossed text so they match the hardware rather than looking like browser `<select>` inputs.
+- **Sliding segmented switches (`M / m`, `Block / Strum / Arp`, `4/4 / 3/4`):**
+  - Style as a **recessed track** containing a raised, tactile brushed-plastic/metallic thumb block that visually slides inside the groove.
+
+### 6. Realistic Frosted-White 24-Key Keyboard Bed
+- Keep all 24 keys **100% opaque at all times** regardless of `Key Lock` state, and keep the upper accidental keys **white / frosted off-white** so LEDs shine through.
+- Give the keybed cavity a **deep dark inner well shadow** along the top and sides so the keys sit visibly recessed inside the chassis.
+- **Lower white keys:**
+  - Soft ivory-white satin gradient (`#FAF9F5` to `#EFECE4`), subtle 1px vertical bevel seams, a rounded front lip shadow, and realistic **pressed-down tilt/depth** when triggered.
+- **Upper frosted-white accidental keys:**
+  - Make them clearly read as **physically raised above the lower row**: crisp translucent-frosted acrylic top (`#E8E5DC` to `#DFDCD2`), a visible **bottom front bevel thickness**, and a **directional cast shadow** falling across the lower white keys beneath and to the right so the groups of 2 and 3 stand out immediately at a glance.
+- **Diffused under-key LED glow:**
+  - Render active key lighting (bright for played notes, dimmer for unplayed chord tones, small dot for root) as **soft internal LED light bleeding outward from under the key surface** (`radial-gradient` + soft `inset box-shadow` bloom) rather than flat colored outlines.

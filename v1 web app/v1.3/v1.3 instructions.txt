@@ -1,0 +1,44 @@
+Update the web emulator from V1.2 to V1.3 with the following exact changes:
+
+### 1. Hardware Layout & Fixed Dimensions
+- **Lock all section dimensions:** Ensure no section, panel, or container changes its width or height dynamically when interacting with controls, selecting chords, toggling modes, or updating the readout. Give every section fixed CSS dimensions (`min/max` or explicit fixed heights/widths) so the UI feels like a real rigid hardware unit.
+- **Top left corner:** Update version label to `V1.3` (flush left).
+- **Keyboard geometry (24 keys):** Cut the keyboard down to **24 keys** (2 full octaves: `C` to `B`, `C` to `B`), removing the 25th key (the 3rd octave `C`).
+- **Center black keys accurately:** Fix the CSS positioning of the black keys so every black key is mathematically centered precisely on the seam between its adjacent white keys (no drifted or off-center sharps/flats).
+- **Above the keyboard:** Remove the words `"Playback Feel"`.
+
+### 2. Scale Section (Formerly "Circle of Fifths")
+- Rename **"Circle of Fifths"** to **"Scale"**.
+- Remove the blue text in the top right corner of the Scale section.
+- **Replace the Circle of Fifths UI with an unlabeled hardware-style rotary dial:**
+  - Remove all labels around the dial itself.
+  - When the user turns/clicks the dial, temporarily pop up the **Circle of Fifths graphic inside the output screen** to show the selected key and its neighbors.
+- Keep the **Major / Minor switch** below the dial, but remove its text label (use clean minimal icons/markings or compact toggle state only).
+- Place the **Pentatonic button** next to the Major/Minor switch, also without extra descriptive text.
+- Remove the text output that says what notes changed when switching scales.
+
+### 3. Chords Section & Diatonic Root Highlighting
+- Remove the blue text in the upper right-hand corner of the Chords section.
+- Make **all chord buttons square** (equal width and height).
+- **New Feature — Diatonic Chord Root Guide (with Top Bar Toggle):**
+  - Add a toggle switch on the **top bar** for this feature (e.g., `Chord Guide` / `Root Hints`).
+  - When enabled, a chord type is selected, and **no chord/key is currently being pressed**, light up the root keys on the 24-key keyboard whose resulting chord has **all of its notes inside the selected scale**.
+    - Example in `C Major`: selecting `M` lights up `C`, `F`, `G`; selecting `m` lights up `D`, `E`, `A`; selecting `°` lights up `B`; apply the exact same in-scale check to **all** chord types (`M`, `m`, `7`, `9`, `sus4`, `°`, and stacked combinations like `M+7` / `m+7`).
+  - As soon as a chord/key is actually played, switch off those preview lights and show the normal played/unplayed chord-tone LEDs.
+
+### 4. Output Screen Cleanup
+- **Shrink the output screen:** Tighten padding and vertical height to eliminate wasted empty space.
+- Remove the text that says `"Single Note"` when playing a single note.
+- Remove the redundant text output line underneath the individual notes played on the output screen.
+- **Fix interval readout & color/symbol legend accuracy:**
+  - Previously, playing an interval displayed the lower note as an orange circle (`●` Root) and higher note as a blue triangle (`▲` 3rd) even when the interval wasn't a 3rd.
+  - Map the color and symbol **strictly to the actual harmonic role / interval relationship** relative to the chord or root—never just "lower = Root, higher = 3rd."
+  - When playing **single notes** (no chord type selected), update the color and symbol lit up on the key dynamically to match the note's role/degree in the active scale.
+  - If a played note is **not** a Root, 3rd, 5th, 7th, or 9th (e.g., a 2nd, 4th, 6th, or out-of-scale note), light it up in **white** using a **distinct shape** (e.g., a square or hexagon) and reflect that in the legend.
+- **Dim non-played chord tones further:** Make the unplayed chord-tone LEDs across the other octave slightly dimmer than in V1.2 so the contrast between actually pressed notes (bright) and reference chord tones (dim) is unmistakable.
+
+### 5. Audio Sync & Tone Selector
+- **Replace "Hear & Find" / Ear Check:** Cut the entire Ear Check section and put a **Tone Selector** section in its exact spot (e.g., 3–4 selectable built-in offline synth presets such as `Warm Rhodes`, `Soft Sine`, `Pluck`, `Retro Pad` using Tone.js/Web Audio).
+- **Tight beat sync between Drum Beat / Metronome and Progression Loop:**
+  - Starting the Drum Beat / Metronome while the Progression loop is already running must quantize/sync it cleanly to the Progression's beat clock (no drift or off-beat start).
+  - Starting the Progression loop while the Drum Beat / Metronome is already running must wait for or lock directly to the active beat/measure clock so both stay tightly in phase.

@@ -1,0 +1,10 @@
+change the tone selector area to a dropdown with a bunch of different tones. Eventually I want this to be on the main output screen. 
+Make a dropdown for drum beat styles too
+I do not want the dial to cycle to the next key when you click it, I want it to be like a real dial that I can click and drag to spin it controllably.
+For the toggles on the top, delete the ON/OFF text. you can tell if it is off or on if it is lit up.
+Increase the speed of the arpeggio style.
+Change the chord progression section to four dials that, like the scale dial, show the chord right above the dial on the output screen when spun. The dials should be able to be spun controllably as well
+There are two notations going on simultaneously. there is the I/V/IV notation and then the 1/5/4 notation. eventually, there will be a menu to choose between these, but now just leave it as roman numerals only.
+
+Aesthetic changes: will not effect any of the functionality, only the visual style.
+Make all buttons look realistic with embossed text. Make switches and dials look realistic. Make the output screen look realistic like a screen. make the body look like a synth body. Make the keyboard keys look realistic as well. I want it to look like a real object. I like the idea of it being lighter colored rather than dark. Light metallic dials and switches. Keys are opaque all the time regardless of key lock toggle. The black keys should actually be white colored so the lights can shine through them.

@@ -1,0 +1,29 @@
+Write and run a comprehensive verification suite against the synthesizer's audio engine (with `Voice = Sine` and all `FX` set to `0%`) to mathematically isolate any clipping, hidden modulation, stuck FX buffers, or main-thread UI glitches causing wobble:
+
+1. **Test 1 — Peak Amplitude (Clipping Check, `OfflineAudioContext`):**
+   - Render 2 seconds of a **C4 Major triad** (`C4`, `E4`, `G4`) and a **5-note chord** (`C4`, `E4`, `G4`, `B4`, `D5`) through the full signal chain up to `Master`.
+   - Log the **maximum absolute sample value (`maxPeak`)** and the **number of samples `>= 0.99`**.
+   - **Pass criteria:** `maxPeak` must be strictly **< 0.95** and clipped samples must be **0**.
+
+2. **Test 2 — Spectral Purity / Distortion Check (FFT, `OfflineAudioContext`):**
+   - Run an FFT (or DFT at target bins) on the rendered **C4 + E4 + G4** sine buffer.
+   - Measure the energy at the 3 fundamental frequencies (`261.63 Hz`, `329.63 Hz`, `392.00 Hz`) versus all other frequencies.
+   - **Pass criteria:** No unexpected harmonic or intermodulation spikes (e.g., sum/difference tones like `|f1 - f2|` or `2*f1 - f2`) above `-60 dB`, confirming neither `Drive`, a hidden `WaveShaperNode`, nor the `DynamicsCompressorNode` is distorting the chord.
+
+3. **Test 3 — Detune & Hidden Modulation Check (`OfflineAudioContext`):**
+   - Render 2 seconds of a **single C4** sine note and inspect the **amplitude envelope** across the sustain portion (`0.2s` to `1.8s`).
+   - **Pass criteria:** Sustain RMS amplitude must stay flat (variance `< 0.5%`), proving no hidden LFO, `Chorus`, or oscillator detuning is wobbling the signal.
+
+4. **Test 4 — Post-FX Dry Bypass Reset Check (`OfflineAudioContext`):**
+   - Set `Reverb`, `Delay`, `Chorus`, and `Drive` all to **`100%`**, trigger a brief chord so their buffers/LFOs activate, then reset all of them back to **`0%`**.
+   - Immediately re-run **Test 2 (FFT)** on a fresh **C4 + E4 + G4** sine chord.
+   - **Pass criteria:** Output must match the clean Test 2 baseline (no lingering wet tail, residual feedback, or stuck modulation after returning knobs to `0%`).
+
+5. **Test 5 — Real-Time UI / Main-Thread Isolation Check (Live Browser):**
+   - Add a temporary toggle or debug flag to pause the `requestAnimationFrame` **vectorscope `<canvas>`** draw loop while holding a 5-note chord live in the browser (and inspect DevTools Performance/frame times if available).
+   - Compare audio stability with the vectorscope **active vs. paused**.
+   - **Pass criteria:** No audible glitches, stutters, or frame drops when the vectorscope is running alongside 5-note polyphony. If the wobble/crunch disappears when paused, decouple or throttle the canvas draw loop so UI rendering cannot block Web Audio.
+
+6. **Report Results:**
+   - Output the exact metrics from every test (`maxPeak`, clipped sample count, sustain variance %, extra FFT peak frequencies/dB, post-FX reset diff, and live vectorscope CPU/glitches finding).
+   - If any check fails, fix the offending node or draw loop and re-run the suite until all five pass.

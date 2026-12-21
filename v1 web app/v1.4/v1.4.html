@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V1.4</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="chassis" id="chassis" aria-label="Two-Octave Theory Instrument V1.4">
+    <!-- Decorative corner screws -->
+    <span class="screw screw-tl" aria-hidden="true"></span>
+    <span class="screw screw-tr" aria-hidden="true"></span>
+    <span class="screw screw-bl" aria-hidden="true"></span>
+    <span class="screw screw-br" aria-hidden="true"></span>
+
+    <!-- TOP HARDWARE BAR -->
+    <header class="topbar">
+      <div class="version-only">V1.4</div>
+
+      <div class="topbar-right">
+        <!-- Toggles: strictly LED glow state (no ON/OFF text!) -->
+        <button class="hw-toggle guide active" id="chordGuideBtn" aria-pressed="true" title="Highlight roots whose chords fit inside the active scale">
+          <span class="dot"></span>
+          <span>Chord Guide</span>
+        </button>
+
+        <button class="hw-toggle active" id="keyLockBtn" aria-pressed="true" title="Lock out-of-key notes">
+          <span class="dot"></span>
+          <span>Key Lock</span>
+        </button>
+
+        <button class="hw-toggle subtle" id="whiteKeyMapBtn" aria-pressed="false" title="Map active scale onto lower row only">
+          <span class="dot"></span>
+          <span>White-Key Map</span>
+        </button>
+
+        <!-- MIDI Status Badge -->
+        <div class="status-pill" id="midiStatus">
+          <span class="pill-dot"></span>
+          <span id="midiStatusText">MIDI ready</span>
+        </div>
+
+        <!-- Master Volume -->
+        <label class="vol-control" title="Master Volume">
+          <span class="vol-label">VOL</span>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.72" />
+        </label>
+      </div>
+    </header>
+
+    <!-- UPPER DECK (ALL FIXED RIGID DIMENSIONS) -->
+    <section class="upper-deck">
+
+      <!-- Left Module: SCALE (Click-and-drag rotary dial + compact switches) -->
+      <div class="panel scale-panel">
+        <div class="panel-head">
+          <span class="panel-title">SCALE</span>
+        </div>
+
+        <div class="dial-stage">
+          <div class="rotary-dial large" id="scaleDial" role="slider" aria-label="Scale rotary dial" tabindex="0" title="Click and drag to spin through all 12 keys">
+            <span class="dial-cap">
+              <span class="dial-indicator" id="dialIndicator"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="scale-switches-row">
+          <div class="compact-mode-toggle" role="group" aria-label="Major or Minor">
+            <button class="compact-seg active" data-scale="major" aria-label="Major" title="Major">M</button>
+            <button class="compact-seg" data-scale="minor" aria-label="Minor" title="Natural Minor">m</button>
+          </div>
+          <button class="compact-penta-btn" id="pentaToggleBtn" aria-pressed="false" aria-label="Pentatonic" title="Pentatonic">
+            <span class="penta-dot"></span>
+            <span>5</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Module: Embedded Dark Glass Output Screen + 4 Rotary Progression Dials -->
+      <div class="center-stack">
+        <div class="oled-panel" id="whyPanel" aria-live="polite">
+          <!-- Faint glass sheen -->
+          <span class="glass-sheen" aria-hidden="true"></span>
+
+          <!-- Default Readout Content (Roman numerals only, no duplicate Nashville) -->
+          <div class="oled-content" id="oledContent">
+            <div class="oled-top">
+              <div class="oled-chord-group">
+                <span class="oled-chord-name" id="readoutName">C</span>
+                <span class="oled-func-badge" id="readoutRoman">I</span>
+              </div>
+              <div class="legend-strip" aria-label="Colorblind-safe legend">
+                <span class="legend-item role-root"><span class="sym">●</span> Root</span>
+                <span class="legend-item role-third"><span class="sym">▲</span> 3rd</span>
+                <span class="legend-item role-fifth"><span class="sym">◆</span> 5th</span>
+                <span class="legend-item role-ext"><span class="sym">○</span> 7/9</span>
+                <span class="legend-item role-other"><span class="sym">■</span> Other</span>
+              </div>
+            </div>
+
+            <div class="oled-formula" id="readoutFormula">
+              <span class="formula-chip role-root"><span class="sym">●</span> Root <strong>C</strong></span>
+              <span class="formula-sep">–</span>
+              <span class="formula-chip role-third"><span class="sym">▲</span> M3 <strong>E</strong></span>
+              <span class="formula-sep">–</span>
+              <span class="formula-chip role-fifth"><span class="sym">◆</span> P5 <strong>G</strong></span>
+            </div>
+          </div>
+
+          <!-- Circle of Fifths Temporary Popup inside Output Screen -->
+          <div class="cof-popup hidden" id="cofPopup" aria-hidden="true">
+            <div class="cof-popup-ring">
+              <svg id="cofPopupSvg" viewBox="0 0 220 220" class="cof-popup-svg"></svg>
+              <div class="cof-popup-center">
+                <div class="cof-popup-key" id="cofPopupKey">C</div>
+                <div class="cof-popup-scale" id="cofPopupScale">Major</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progression Dial Chord Popup Bar (aligned directly above the 4 dials) -->
+          <div class="prog-popup hidden" id="progPopup" aria-hidden="true">
+            <div class="prog-popup-slot" data-slot="0"></div>
+            <div class="prog-popup-slot" data-slot="1"></div>
+            <div class="prog-popup-slot" data-slot="2"></div>
+            <div class="prog-popup-slot" data-slot="3"></div>
+          </div>
+        </div>
+
+        <!-- 4-Dial Progression Section -->
+        <div class="panel progression-panel">
+          <div class="panel-head">
+            <span class="panel-title">PROGRESSION</span>
+            <div class="prog-actions">
+              <button class="mini-btn" id="progResetBtn" title="Reset progression">Reset</button>
+              <button class="mini-btn loop-btn" id="progLoopBtn" aria-pressed="false" title="Loop the 4 chords synced to the beat clock">
+                ▸ Loop
+              </button>
+            </div>
+          </div>
+          <div class="progression-dials" id="progressionDials" role="list"></div>
+        </div>
+      </div>
+
+      <!-- Right Module: Drum Beat (with Style Dropdown) + Compact Tone Dropdown -->
+      <div class="right-stack">
+        <div class="panel pulse-panel">
+          <div class="panel-head">
+            <span class="panel-title">DRUM BEAT</span>
+            <div class="beat-dots" id="beatDots" aria-hidden="true"></div>
+          </div>
+
+          <div class="pulse-row">
+            <button class="hw-action-btn" id="metroToggleBtn" aria-pressed="false">
+              <span class="play-icon" id="metroIcon">▶</span>
+              <span id="metroBtnLabel">Start</span>
+            </button>
+            <div class="meter-switch" role="group" aria-label="Time signature">
+              <button class="meter-btn active" data-meter="4">4/4</button>
+              <button class="meter-btn" data-meter="3">3/4</button>
+            </div>
+          </div>
+
+          <div class="bpm-row">
+            <span class="bpm-label">BPM</span>
+            <input type="range" id="bpmSlider" min="30" max="200" value="96" />
+            <span class="bpm-value" id="bpmValue">96</span>
+          </div>
+
+          <select class="hw-select" id="drumStyleSelect" aria-label="Drum beat style">
+            <option value="metronome">Metronome Click</option>
+            <option value="rock">Basic 4/4 Rock</option>
+            <option value="lofi">Lo-Fi Chill</option>
+            <option value="bossa">Bossa / Syncopated</option>
+            <option value="waltz">Waltz 3/4</option>
+            <option value="four">Four-on-the-Floor</option>
+            <option value="halftime">Half-Time</option>
+          </select>
+        </div>
+
+        <!-- Compact Tone Selector Dropdown (11 offline synth tones) -->
+        <div class="panel tone-panel">
+          <div class="panel-head compact">
+            <span class="panel-title">TONE</span>
+          </div>
+          <select class="hw-select tone-select" id="toneSelect" aria-label="Synth tone preset">
+            <option value="rhodes">Warm Rhodes</option>
+            <option value="sine">Soft Sine</option>
+            <option value="bell">Glass Bell</option>
+            <option value="saw">Analog Saw</option>
+            <option value="pluck">Plucked Key</option>
+            <option value="organ">Electric Organ</option>
+            <option value="pad">Mellow Pad</option>
+            <option value="toypiano">Toy Piano</option>
+            <option value="square">Retro Square</option>
+            <option value="subbass">Sub Bass</option>
+            <option value="marimba">Marimba</option>
+          </select>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- LOWER DECK: SQUARE EMBOSSED CHORD BUTTONS + 24-KEY OPAQUE WHITE KEYBED -->
+    <section class="lower-deck">
+
+      <!-- Left-Hand CHORDS Strip (exact squares, embossed text) -->
+      <aside class="modifier-strip" aria-label="Chords and Inversion">
+        <div class="panel-head compact">
+          <span class="panel-title">CHORDS</span>
+        </div>
+
+        <div class="chord-grid">
+          <button class="chord-btn" data-chord="major" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">M</span>
+          </button>
+          <button class="chord-btn" data-chord="minor" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">m</span>
+          </button>
+          <button class="chord-btn" data-chord="dim" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">°</span>
+          </button>
+          <button class="chord-btn" data-chord="seventh" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">7</span>
+          </button>
+          <button class="chord-btn" data-chord="ninth" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">9</span>
+          </button>
+          <button class="chord-btn" data-chord="sus4" aria-pressed="false">
+            <span class="mod-led"></span>
+            <span class="mod-name">sus4</span>
+          </button>
+        </div>
+
+        <button class="inv-btn compact" id="inversionBtn" aria-label="Cycle Chord Inversion">
+          <span class="inv-state" id="inversionLabel">Root</span>
+          <span class="inv-dots" id="invDots" aria-hidden="true">
+            <i class="active"></i><i></i><i></i>
+          </span>
+        </button>
+      </aside>
+
+      <!-- 24-Key Recessed Physical Keybed (100% opaque, frosted matte-white accidentals!) -->
+      <div class="keyboard-bay">
+        <div class="keyboard-meta">
+          <div class="octave-controls">
+            <button class="oct-btn" id="octDownBtn" title="Shift down one octave">- Oct</button>
+            <span class="oct-range-badge" id="octRangeBadge">C3–B4</span>
+            <button class="oct-btn" id="octUpBtn" title="Shift up one octave">+ Oct</button>
+          </div>
+
+          <div class="style-switch" role="group" aria-label="Playback style">
+            <button class="style-btn active" data-style="block">Block</button>
+            <button class="style-btn" data-style="strum">Strum</button>
+            <button class="style-btn" data-style="arp">Arp</button>
+          </div>
+        </div>
+        <div class="keyboard" id="keyboard" role="application" aria-label="24-key linear keyboard"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="src/theory.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/midi.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

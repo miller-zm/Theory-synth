@@ -1,0 +1,21 @@
+cut down to 24 notes, removing third octave
+remove the words "playback feel"
+When starting the drum beat or metronome while the progression is looping, make sure the two are in sync. Same goes for starting the progression loop while the drum beat is running.
+in the chords section, remove the blue text in the upper right hand corner.
+when playing single notes, (no chord type selected) change the color and symbol that is lit up on the key depending on the notes I am playing.
+When I play an interval, what comes up on the response screen is the lower note as an orange circle and the higher note as a blue triangle. In the legend, these symbols line up as the root and the third of the chord, respectively, not just the lower and higher notes I play.
+If the note played is not the root, 3rd, 5th, 7th, or 9th, light it up in white as a different shape.
+Shrink the output screen, there is a lot of wasted space.
+Change "Circle of Fifths" to "Scale"
+Change the scale selector to a dial with no labels, and when the dial is turned have the circle of fifths pop up on the output screen. Leave the major and minor switch below, but remove the text. Have the pentatonic button next to it, but remove the text as well. remove the text output saying what changed when changing scales.
+When interacting with the layout, do not change the dimensions of any section. In reality this will be set dimensions for each section.
+cut the ear check section
+remove the blue text in the top right corner of the scale selection section
+some of the black keys are not centered in between the white keys. 
+Where the hear and find section used to be, add in a tone selector section.
+The non played notes in the chords should be a little dimmer
+When I play a single note, remove the text that says "single note"
+Remove the text output below the output of what individual notes are played on the output screen, it is redundant.
+When a chord type is selected, light up the roots of the selected chords that have all of their notes in the selected scale. For example, if I select Major chord and C major scale, C, F, and G will light up. For minor chord in C major scale, D, E, and A will light up. These keys should only be lit when there is no chord being played. do this for all chord types. Add a toggle for this feature on the top bar.
+Make all of the chord buttons square.
+

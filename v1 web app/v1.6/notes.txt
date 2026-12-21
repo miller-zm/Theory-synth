@@ -1,0 +1,28 @@
+remove "Chords" text. expand buttons to cover the whole area of that section.
+
+Now, when I am holding a note or a chord and I switch or press another chord button, the chord cuts out. Instead of this, I want it to just switch to playing the new chord.
+
+the progression chord knobs stop after moving to the next chord. These need to be able to spin and select any chord.
+
+New idea to save space:
+Only one progression chord knob. spin it to change chord for the first of the progression. to select the chord, press down the knob. then it goes to the next chord. spin to the chord and then press to select. when the position is being selected, light up that position a different color on the output screen. add an option for no chord to be selectable. When this is selected, the previous chords selected are the only ones in the progression. For example:
+spin to C, press to select
+spin to Em, press to select
+spin to G, press to select
+Spin to (blank), press to select. 
+
+This would loop a three measure loop with C, Em, and G.
+
+The total limit to number of chords in a progression is 10
+
+Remove the reset button in the progression menu. delete the loop text, should just be a triangle/square button
+
+Change the find button under scale menu to look like the rest of the buttons.
+
+add a separate volume slider for metronome. read on output screen
+
+if the metronome or progression loop is on, the recording should start with the first beat of the metronome or first beat of a progression measure. there should be at least 4 beats after pressing record before the recording actually starts.
+
+when stopping recording, snap the recording stop to the end of a measure of the metronome/progression.
+
+when drum kit tone is selected, deselect all chord buttons.

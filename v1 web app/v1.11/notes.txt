@@ -1,0 +1,20 @@
+Change 12th interval to octave
+
+make a settings menu on the top bar for random other things. make a section called "appearance" and add the whole rainbow of pastel colors to select from as well as someother good looking combinations. The beige one from 1.10 as well. maybe a black one. The orange accent color can be changed, too. These do not affect functionality.
+
+add in sus2 chord readout, still no chord selection for it though.
+
+remove the lights from the chord guide, key map, and white key guide. let them be visibly depressed.
+
+the volume knob of the recording should change the volume of the playback output. 
+
+There should be some sort of link between the tempo and measures of the metronome, progression loop, and the recording loop. it should all be based on the metronome tempo, and beat 1 should be the start of the recording loop. If one of the three is running and you start any of the other three, all of them should line up seamlessly.
+
+make the inversion readout go to the output screen.
+
+add in some reverb to all of the tones. make them sound a little nicer/softer.
+
+some of the knobs are missing an accented line, make sure all of them are uniform.
+
+the two play buttons on the right side should be the same size
+

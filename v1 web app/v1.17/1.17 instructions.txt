@@ -1,0 +1,40 @@
+Update the V1.16 web synthesizer into V1.17 with ONLY the exact layout, knob sizing, spacing, and logo fixes below.
+
+CRITICAL RULE: Do NOT alter any existing V1.16 functionality, audio routing, Web Audio/Tone.js logic, rotary drag behavior, Appearance/Custom themes, vintage keycap styling, or labels (`Master`, `Click`, `Detect`, `Chord`).
+
+---
+
+### 1. Top Bar
+- **Shift `Master` and `Tone` slightly right:**
+  - Nudge both the **`Master`** volume and **`Tone`** knobs slightly to the right to give the fullscreen icon (`[]`) more breathing room and balance the left/right weight of the top bar.
+
+---
+
+### 2. Right Side (`Progression` & `Metronome`)
+- **Equalize all right-side knob sizes:**
+  - Make every knob on the right side (`Chord`, Progression `Vol`, `Time`, `BPM`, Metronome `Vol`, `Click`) the **exact same diameter**—specifically scale the **`Chord`** knob down to match the others so it is no longer larger.
+- **Move `Metronome` knobs downward:**
+  - Push the bottom row of four `Metronome` knobs (`Time`, `BPM`, `Vol`, `Click`) **down into the open space** below them.
+  - Increase the vertical gap between those four knobs and the `Play` / `TAP` buttons above them so the cluster feels airy and uncrowded.
+
+---
+
+### 3. Keybed Header Bar
+- **Center `Block / Strum / Arp` (`≡`):**
+  - Position the **`Block / Strum / Arp`** toggle button **exactly centered horizontally** between the Octave buttons (`↓` `↑`) on the left and the three guardrail icons (`Chord Guide`, `Key Lock`, `White-Key Map`) on the right.
+
+---
+
+### 4. Section Label-to-Control Spacing
+- **Move `Scale` and `Record` downward equally:**
+  - Shift the **`Scale`** knobs/buttons (`Root`, `Scale`, `Detect`) downward slightly.
+  - Shift the **`Record`** keycap buttons and **`Vol`** knob downward by the **exact same amount**.
+- **Propagate uniform label spacing:**
+  - Since moving those two down increases the gap between their section labels and controls, apply that **same increased vertical gap** consistently between the section label and the nearest controls across the **other sections** (`Progression`, `Metronome`, and `Chords`) so the entire faceplate shares one uniform label-to-control margin.
+
+---
+
+### 5. 5-Shape Logo Fix (Bottom-Edge Alignment Only)
+- **Decrease the green pentagon size slightly** (just a small step down so it sits in better visual balance with the rest of the row).
+- **Fix the pink square's vertical alignment** so its flat bottom edge sits **flush on the exact same horizontal baseline** as the circle, triangle, pentagon, and 4-point star.
+- **Do NOT change anything else** about the logo (keep all colors, corner radii, star curve, glows, and spacing identical).

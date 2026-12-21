@@ -1,0 +1,14 @@
+move master and tone knobs slightly right
+
+move metronome knobs down into the space there. increase spacing between these knobs and the buttons above them
+
+make sure the block strum arp button is centered between the octave buttons and the guardrail icons.
+
+move scale knobs and buttons down, move record knobs and buttons down the same amount. This will increase spacing of section labels and buttons, so update the spacing to the other sections as well
+
+make all the knobs on the right side the same size. right now chord is larger
+
+decrease pentagon size a little bit. keep the logo aligned on the bottom edge. the pink square is misaligned so fix that. Do not change anything else about the logo.
+
+
+

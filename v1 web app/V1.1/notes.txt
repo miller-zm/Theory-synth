@@ -1,0 +1,23 @@
+naming convention is V1 is the original, now this was V1.1, V1.2 is next. 
+
+When chord type is selected, the chord plays automatically, There should be no sound unless a key is played.
+When 7 chord type is selected alone, it should be a dominant 7 chord. When M and 7 are selected, it should be a major 7 chord. When m and 7 are selected, it should be a minor 7 chord.
+I don't think there is a point to have any difference between play and hear and reveal the why. I think the why should always be there, so remove the section selector.
+when you play an interval, the interval distance pops up next to it. Remove the # sign in front of the number for everything played. Also, all of the numbers say (number)st. so if it is 4, it reads 4st, not 4th. 2 should be 2nd. Actaully, just put this before the word interval directly to the left to make it easier.
+remove the thing above the keyboard that says computer keys.
+When you start the progression loop, the metronome should not start automatically. When you stop the progression loop and the metronome is on, it should stop automatically. When the progression loop is going and you stop the metronome, the progression loop should not stop too.
+remove the text and yellow dot in the top left corner. Only have the version number (V1.2) all the way to the left.
+move playback feel to the bar right above the keyboard.
+Remove the words "physical layout" from the bar above the keyboard.
+Change "Progression ribbon" to "Progression"
+Increase bpm range to 30-200
+when progression loop is stopped, the sound of the chord should cut out right away
+Remove note names and symbols (I ii iii IV V, etc.) from the keyboard
+make the hear and find section smaller and collapsible.
+change "tactile pulse" to "drum beat" because it will be that eventually
+when chords are selected and a note is played on the higher octave, the lower octave still plays. the higher octave should
+When any chord is played, the notes being played should light up bright like they do now, but also all the other notes belonging to that chord should light up as well but dimmer. these are the notes that belong to the chords but are not being played.
+There should be a diminished chord button with the degree symbol as the text.
+when you start the metronome, the triangle start button should turn to a square stop button
+the progression loop stop button should be orange when started
+Remove the laptop key letters from the keys of the keybaord
