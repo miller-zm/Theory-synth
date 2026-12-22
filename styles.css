@@ -1517,6 +1517,64 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
   --desk-top: #26282E; --desk-bot: #101114;
 }
 
+/* Vibrant Dark Hardware Themes (v2.2) */
+[data-theme="deep-emerald"] {
+  --chassis-hood-top: #145E47; --chassis-hood-bottom: #0E4534;
+  --chassis-face-top: #0C3629; --chassis-face-bottom: #08261D;
+  --chassis-lip-accent: #2ED590;
+  --ink-primary: #ECFAF4; --ink-muted: #9FD4BE;
+  --desk-top: #114334; --desk-bot: #071E17;
+}
+[data-theme="royal-indigo"] {
+  --chassis-hood-top: #323585; --chassis-hood-bottom: #252766;
+  --chassis-face-top: #1D1F52; --chassis-face-bottom: #14153B;
+  --chassis-lip-accent: #818CF8;
+  --ink-primary: #F0F1FF; --ink-muted: #B0B5F0;
+  --desk-top: #262866; --desk-bot: #0F102E;
+}
+[data-theme="crimson-velvet"] {
+  --chassis-hood-top: #782133; --chassis-hood-bottom: #591624;
+  --chassis-face-top: #46121D; --chassis-face-bottom: #300B13;
+  --chassis-lip-accent: #FB7185;
+  --ink-primary: #FFF0F3; --ink-muted: #E3A7B3;
+  --desk-top: #521724; --desk-bot: #24080E;
+}
+[data-theme="midnight-teal"] {
+  --chassis-hood-top: #125E70; --chassis-hood-bottom: #0D4552;
+  --chassis-face-top: #09353F; --chassis-face-bottom: #06252D;
+  --chassis-lip-accent: #2DD4BF;
+  --ink-primary: #ECFBFF; --ink-muted: #97D2DE;
+  --desk-top: #0E4552; --desk-bot: #051D24;
+}
+[data-theme="burnt-amber"] {
+  --chassis-hood-top: #804416; --chassis-hood-bottom: #60320E;
+  --chassis-face-top: #4B260A; --chassis-face-bottom: #341906;
+  --chassis-lip-accent: #F59E0B;
+  --ink-primary: #FFF4EB; --ink-muted: #E3BE9E;
+  --desk-top: #592F0E; --desk-bot: #291304;
+}
+[data-theme="electric-plum"] {
+  --chassis-hood-top: #612885; --chassis-hood-bottom: #471C63;
+  --chassis-face-top: #37154E; --chassis-face-bottom: #260E36;
+  --chassis-lip-accent: #C084FC;
+  --ink-primary: #F8F0FF; --ink-muted: #CEB0E8;
+  --desk-top: #441C5E; --desk-bot: #1F0B2D;
+}
+[data-theme="cobalt-night"] {
+  --chassis-hood-top: #1A4A94; --chassis-hood-bottom: #13376E;
+  --chassis-face-top: #0E2A57; --chassis-face-bottom: #0A1E3E;
+  --chassis-lip-accent: #60A5FA;
+  --ink-primary: #EFF5FF; --ink-muted: #A4C0E8;
+  --desk-top: #133870; --desk-bot: #081833;
+}
+[data-theme="magenta-dusk"] {
+  --chassis-hood-top: #802360; --chassis-hood-bottom: #5F1846;
+  --chassis-face-top: #4A1237; --chassis-face-bottom: #330C26;
+  --chassis-lip-accent: #F472B6;
+  --ink-primary: #FFF0F8; --ink-muted: #E3A7CA;
+  --desk-top: #591843; --desk-bot: #28091E;
+}
+
 /* Shared high-contrast overrides for ALL dark themes */
 [data-theme="matte-obsidian"],
 [data-theme="midnight-plum"],
@@ -1524,7 +1582,15 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 [data-theme="gunmetal"],
 [data-theme="navy-brass"],
 [data-theme="espresso-walnut"],
-[data-theme="carbon-black"] {
+[data-theme="carbon-black"],
+[data-theme="deep-emerald"],
+[data-theme="royal-indigo"],
+[data-theme="crimson-velvet"],
+[data-theme="midnight-teal"],
+[data-theme="burnt-amber"],
+[data-theme="electric-plum"],
+[data-theme="cobalt-night"],
+[data-theme="magenta-dusk"] {
   --modal-surface: rgba(255, 255, 255, 0.08);
   --modal-surface-alt: rgba(255, 255, 255, 0.14);
   --modal-border: rgba(255, 255, 255, 0.18);
@@ -1536,7 +1602,10 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) :is(.hw-mini-btn, .mini-btn, .hw-action-btn.metro-icon-btn, .looper-btn, .chord-btn, .oct-btn, .hw-toggle, .feel-cycle-btn) {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
   border-color: rgba(255, 255, 255, 0.2);
@@ -1548,7 +1617,10 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) .dial-cap {
   background: conic-gradient(from 45deg, #4B4E56, #2E3036, #555861, #27292E, #4B4E56);
   border-color: rgba(0, 0, 0, 0.65);
@@ -1557,7 +1629,10 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) .dial-cap-label {
   color: #F4F2EE;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
@@ -1566,7 +1641,10 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) :is(.theme-swatch, .accent-swatch) {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.22);
@@ -1576,7 +1654,10 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) .hw-toggle.active {
   background: rgba(0, 0, 0, 0.42);
   box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.8), inset 0 2.5px 6px rgba(0, 0, 0, 0.65);
@@ -1585,10 +1666,105 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) .mod-name {
   color: var(--ink-primary);
   text-shadow: none;
+}
+
+/* Expandable theme groups (v2.2) */
+.theme-groups { display: flex; flex-direction: column; gap: 9px; }
+.theme-group {
+  border: 1px solid var(--modal-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+.theme-group summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 13px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.theme-group summary::-webkit-details-marker { display: none; }
+.theme-group summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+.theme-group[open] summary::after { content: '−'; }
+.theme-group[open] summary { border-bottom: 1px solid var(--modal-border); }
+.theme-group .theme-grid { padding: 10px; }
+
+/* Interactive ? Inspect Mode button + OLED readout overlay (v2.2) */
+.inspect-btn {
+  font-family: var(--font-mono);
+  font-weight: 900;
+  font-size: 13px;
+}
+.inspect-btn.active {
+  color: var(--accent-color) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-color) 45%, transparent), inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+}
+.inspect-popup {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px 18px;
+  gap: 5px;
+  background: rgba(12, 14, 18, 0.92);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  z-index: 12;
+  text-align: left;
+}
+.inspect-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.inspect-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent-color);
+  letter-spacing: 0.01em;
+}
+.inspect-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #F4F5F7;
+  opacity: 0.65;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.inspect-desc {
+  font-size: 12px;
+  line-height: 1.42;
+  color: #F2F3F5;
+  margin: 0;
+}
+.inspect-conn {
+  font-size: 11px;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--accent-color) 85%, #FFFFFF);
+  margin: 0;
+  font-weight: 600;
 }
 
 .settings-card { max-width: 980px; max-height: 590px; }

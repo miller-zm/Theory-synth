@@ -1,0 +1,10 @@
+vectorscope is chasing its tail again.
+
+Change "help" to "Guide"
+
+Next to the guide button, put a small "?" button. when this is engaged, the synth remains perfectly functional, but any time the cursor hovers over a button, there is a readout on the output screen explaining what that button does and how to use it. Also, if it connects to a different button or function, explain that connection. I want the user to be able to use the entire synth easily after using this ? function.
+
+Right now, when you hover long enough over a button, a little box pops up with a short phrase about its function. remove all of these.
+
+In the appearances, group the pastel presets under one tab to then be expanded to see all of them. Do the same with the darker presets. Make a third section with darker, more vibrant presets than the pastel presets.
+

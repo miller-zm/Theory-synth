@@ -107,6 +107,7 @@
     whiteKeyMap: false,
     scaleHighlight: false,
     scopeEnabled: true,
+    inspectMode: false,
     baseOctave: 3,
 
     autoChord: false,
@@ -187,6 +188,11 @@
     fullscreenBtn: document.getElementById('fullscreenBtn'),
     fullscreenIcon: document.getElementById('fullscreenIcon'),
     scopeToggleBtn: document.getElementById('scopeToggleBtn'),
+    inspectToggleBtn: document.getElementById('inspectToggleBtn'),
+    inspectPopup: document.getElementById('inspectPopup'),
+    inspectName: document.getElementById('inspectName'),
+    inspectDesc: document.getElementById('inspectDesc'),
+    inspectConn: document.getElementById('inspectConn'),
     chassis: document.getElementById('chassis'),
 
     findScaleBtn: document.getElementById('findScaleBtn'),
@@ -1593,10 +1599,116 @@
   // WIRE EVENTS
   // =========================================================
   function bindEvents() {
-    // Built-in Help Modal + Live Search Filter
+    // Built-in Guide Modal + Live Search Filter
     el.helpOpenBtn.addEventListener('click', () => el.helpModal.classList.remove('hidden'));
     el.helpCloseBtn.addEventListener('click', () => el.helpModal.classList.add('hidden'));
     el.helpModal.addEventListener('click', (e) => { if (e.target === el.helpModal) el.helpModal.classList.add('hidden'); });
+
+    // Interactive ? Hover Inspect Mode (synth stays 100% functional while hovering explains controls on OLED)
+    const INSPECT_MAP = {
+      helpOpenBtn: { name: 'Guide', desc: 'Opens the searchable 10-section reference manual with full explanations of every control and workflow.', conn: 'Works alongside the ? button next to it for hands-on hover learning.' },
+      inspectToggleBtn: { name: '? Inspect Mode', desc: 'Keeps the entire synth playable while showing live explanations on this OLED screen whenever you hover over any control.', conn: 'Click again to turn off and return to chord/note readouts.' },
+      keybindsOpenBtn: { name: 'Keybinds', desc: 'Click any chord pad or piano key inside the modal, then press a laptop key to assign your own shortcut.', conn: 'Connects to the Chords pads (M, m, °, 7, 9, sus4) and the 24-key keyboard.' },
+      settingsOpenBtn: { name: 'Settings', desc: 'Switch between 12-TET and Just Intonation tuning, pick Pastel, Dark, or Vibrant Dark themes, or build a custom color scheme.', conn: 'Just Intonation automatically locks to your selected Root key.' },
+      fullscreenBtn: { name: 'Fullscreen', desc: 'Expands the synth to fill your screen for distraction-free playing.', conn: 'Press Esc or click again to exit fullscreen.' },
+      scopeToggleBtn: { name: 'Vectorscope Toggle', desc: 'Shows or hides the live post-FX Lissajous XY phase loop behind the OLED text without affecting audio.', conn: 'Reacts live to FX (Reverb, Delay, Chorus, Filter, Drive) and Tuning (12-TET vs. Just Intonation).' },
+      masterVolDial: { name: 'Master Volume', desc: 'Drag up/down or scroll to control overall output loudness after the FX chain and bus compressor.', conn: 'Balances together with Progression Vol, Loop Vol, and Metronome Vol.' },
+      toneDial: { name: 'Voice Preset', desc: 'Drag or scroll to pick from 12 built-in sounds (Warm Rhodes, Soft Sine, Glass Bell, Saw, Pad, Drum Kit, and more).', conn: 'Soft Sine is ideal for hearing 12-TET vs. Just Intonation beating. Layers recorded in Record bake their own Voice.' },
+      fxDial: { name: 'FX Push-Encoder', desc: 'Twist to cycle Reverb, Delay, Chorus, Filter, and Drive. Click to enter edit mode, twist to set amount (0–100%), click again to lock.', conn: 'Warps the live OLED vectorscope and bakes into newly recorded Loop layers.' },
+      rootDial: { name: 'Root Key', desc: 'Drag or scroll around the Circle of Fifths to choose the key center (C, G, D, etc.).', conn: 'Updates tonic key pips, reloads diatonic chords in the Progression strip, and re-centers Just Intonation ratios.' },
+      scaleTypeDial: { name: 'Scale Type', desc: 'Drag or scroll to switch scales and modes (Major, Minor, Dorian, Lydian, Pentatonic, and more).', conn: 'Controls which keys Key Lock allows, what White-Key Map plays, and which chords Auto builds.' },
+      findScaleBtn: { name: 'Detect Scale', desc: 'Click to temporarily unlock all keys and play single notes. The OLED lists matching keys and scales live.', conn: 'Temporarily overrides Key Lock so you can play freely to detect any melody.' },
+      loopRecBtn: { name: 'Record / Overdub', desc: 'Starts a 1-bar count-in (if metronome is off), then records Layer 1. Press during playback to overdub another layer.', conn: 'Syncs directly to Metronome BPM & Time Signature. Each layer bakes its active Voice and FX.' },
+      loopPlayStopBtn: { name: 'Loop Play / Stop', desc: 'Starts or stops playback of all recorded layers from Beat 1.', conn: 'Locks to the master Metronome clock alongside the Progression loop.' },
+      loopUndoBtn: { name: 'Undo Layer', desc: 'Deletes only the most recently recorded layer without clearing earlier takes.', conn: 'Works with the Record / Overdub stack.' },
+      loopClearBtn: { name: 'Clear Loop', desc: 'Erases all recorded layers and stops the looper immediately.', conn: 'Resets the loop length so your next Record starts fresh.' },
+      loopVolDial: { name: 'Loop Volume', desc: 'Drag or scroll to adjust playback loudness of recorded layers independently of live playing.', conn: 'Mixed into the Master Volume output.' },
+      progEncoder: { name: 'Progression Chord Knob', desc: 'Twist to pick any diatonic chord for the active slot (or "-" to end). Click to lock it in and advance to the next slot (up to 10).', conn: 'Populates the chord tile row at the bottom of the OLED and feeds the Progression ▶ player.' },
+      progLoopBtn: { name: 'Progression Play / Stop', desc: 'Loops automatically through the chord tiles along the bottom of the OLED.', conn: 'Locks to Beat 1 of the Metronome and pairs with Chord Guide on the keyboard.' },
+      progVolDial: { name: 'Progression Volume', desc: 'Drag or scroll to balance the backing chord loop independently from your live playing.', conn: 'Feeds into the FX chain and Master Volume.' },
+      metroToggleBtn: { name: 'Metronome Play / Stop', desc: 'Starts or stops the master clock and click/drum groove.', conn: 'Drives sync for the Record count-in, Loop playback, and Progression loop.' },
+      tapTempoBtn: { name: 'Tap Tempo', desc: 'Click repeatedly in rhythm to set the BPM automatically from your tapping speed.', conn: 'Updates BPM, Arp speed, Progression speed, and Record count-in.' },
+      timeSigDial: { name: 'Time Signature', desc: 'Drag or scroll to pick meter from 2/4 up to 12/8 (default 4/4).', conn: 'Sets bar length for Metronome accents, Progression switches, and Record count-in.' },
+      bpmDial: { name: 'Tempo (BPM)', desc: 'Drag or scroll to set tempo from 30 to 200 BPM.', conn: 'Controls Metronome, Arp note speed, Progression pace, and Record count-in.' },
+      drumVolDial: { name: 'Metronome Volume', desc: 'Drag or scroll to set loudness of the click or drum pattern.', conn: 'Independent of synth Voice and Master FX.' },
+      drumStyleDial: { name: 'Click Pattern', desc: 'Drag or scroll to pick from 7 rhythm patterns (Metronome Click, Rock, Lo-Fi, Bossa, Waltz, Four-on-the-Floor, Half-Time).', conn: 'Follows your chosen Time Signature and BPM.' },
+      autoChordBtn: { name: 'Auto Diatonic Chords', desc: 'Toggle on so every in-scale key plays its natural chord automatically.', conn: 'Locks M, m, and ° while keeping 7, 9, and sus4 active for diatonic extensions.' },
+      inversionBtn: { name: 'Inversion', desc: 'Click to cycle chord voicings: Root position → 1st Inversion → 2nd Inversion.', conn: 'Affects live chords played with M, m, °, 7, 9, sus4, or Auto mode.' },
+      octDownBtn: { name: 'Octave Down (<)', desc: 'Shifts the 24-key keyboard down one full octave for deeper bass voicings.', conn: 'Pairs with > (Octave Up).' },
+      octUpBtn: { name: 'Octave Up (>)', desc: 'Shifts the 24-key keyboard up one full octave for brighter melodies.', conn: 'Pairs with < (Octave Down).' },
+      feelCycleBtn: { name: 'Play Feel (Block / Strum / Arp)', desc: 'Cycles chord playback between simultaneous Block chords, brushed Strums, and tempo-synced 16th-note Arpeggios.', conn: 'Applies to chord pads, Auto chords, and multi-note holds; Arp speed follows BPM.' },
+      chordGuideBtn: { name: 'Chord Guide', desc: 'Softly lights the notes of the active chord across the keyboard so you can improvise melodies that always fit.', conn: 'Highlights update live from chords you play or the Progression loop.' },
+      keyLockBtn: { name: 'Key Lock', desc: 'Locks out-of-scale keys so every note you press fits cleanly inside your selected Root and Scale.', conn: 'Temporarily bypassed when Detect Scale mode is active.' },
+      whiteKeyMapBtn: { name: 'White-Key Map', desc: 'Maps only the notes of your current scale onto the white keys for effortless one-hand playing in any key.', conn: 'Follows your chosen Root and Scale.' },
+      scaleHighlightBtn: { name: 'Scale Highlight', desc: 'Adds a soft luminous glow to all in-scale keys across both octaves without blocking outside notes.', conn: 'Great alternative to Key Lock when you want freedom with visual guidance.' },
+      keyboard: { name: '24-Key Keyboard', desc: 'Click, drag, or multi-touch keys to play live. Release a chord pad while holding a key to keep the root note ringing cleanly.', conn: 'Connects to Key Lock, White-Key Map, Chord Guide, USB MIDI, and custom Keybinds.' },
+    };
+
+    const getInspectEntry = (target) => {
+      if (!target || !target.closest) return null;
+      const modBtn = target.closest('.chord-type-btn');
+      if (modBtn) {
+        const chordId = modBtn.dataset.chord;
+        const names = { major: 'Major (M)', minor: 'Minor (m)', dim: 'Diminished (°)', seventh: '7th (7)', ninth: '9th (9)', sus4: 'Suspended 4th (sus4)' };
+        return {
+          name: `Chord Pad: ${names[chordId] || chordId}`,
+          desc: 'Hold via mouse, touch, or laptop key while playing notes to build this chord live. Release to sustain only the root note.',
+          conn: 'Stacks with Inversion, Block/Strum/Arp feel, and Keybinds (remap in the top bar).',
+        };
+      }
+      const progTile = target.closest('.prog-tile, .oled-prog-tile');
+      if (progTile) {
+        return {
+          name: 'Progression Chord Tile',
+          desc: 'Shows a chord slot in your current progression. Use the Progression Chord knob to edit each slot (up to 10 chords).',
+          conn: 'Plays automatically with Progression ▶ and lights up Chord Guide.',
+        };
+      }
+      for (const id of Object.keys(INSPECT_MAP)) {
+        const node = document.getElementById(id);
+        if (node && node.contains(target)) return INSPECT_MAP[id];
+      }
+      return null;
+    };
+
+    const showInspect = (entry) => {
+      if (!el.inspectPopup || !entry) return;
+      el.inspectName.textContent = entry.name;
+      el.inspectDesc.textContent = entry.desc;
+      if (entry.conn) {
+        el.inspectConn.textContent = `Connects with: ${entry.conn}`;
+        el.inspectConn.classList.remove('hidden');
+      } else {
+        el.inspectConn.classList.add('hidden');
+      }
+      el.inspectPopup.classList.remove('hidden');
+    };
+
+    const hideInspect = () => {
+      if (el.inspectPopup) el.inspectPopup.classList.add('hidden');
+    };
+
+    if (el.inspectToggleBtn) {
+      el.inspectToggleBtn.addEventListener('click', () => {
+        state.inspectMode = !state.inspectMode;
+        el.inspectToggleBtn.classList.toggle('active', state.inspectMode);
+        el.inspectToggleBtn.setAttribute('aria-pressed', String(state.inspectMode));
+        if (!state.inspectMode) hideInspect();
+        else showInspect(INSPECT_MAP.inspectToggleBtn);
+      });
+    }
+
+    if (el.chassis) {
+      el.chassis.addEventListener('pointerover', (e) => {
+        if (!state.inspectMode) return;
+        const entry = getInspectEntry(e.target);
+        if (entry) showInspect(entry);
+        else hideInspect();
+      });
+      el.chassis.addEventListener('pointerleave', () => {
+        if (state.inspectMode) hideInspect();
+      });
+    }
     const helpSearchInput = document.getElementById('helpSearchInput');
     const helpNoResults = document.getElementById('helpNoResults');
     if (helpSearchInput) {
@@ -2118,7 +2230,7 @@
     const ctx2d = canvas.getContext('2d');
     if (!ctx2d) return;
 
-    const SAMPLE_COUNT = 768;
+    const SAMPLE_COUNT = 1024;
     const TRAIL_FRAMES = 4;
     const TRAIL_ALPHAS = [0.14, 0.28, 0.52, 1.0];
     const bufX = new Float32Array(2048);
@@ -2127,6 +2239,7 @@
     const pool = Array.from({ length: TRAIL_FRAMES }, () => ({
       x: new Float32Array(SAMPLE_COUNT),
       y: new Float32Array(SAMPLE_COUNT),
+      len: SAMPLE_COUNT,
     }));
     let poolHead = 0;
     let trailLen = 0;
@@ -2176,12 +2289,42 @@
         const slot = pool[poolHead];
         poolHead = (poolHead + 1) % TRAIL_FRAMES;
         if (trailLen < TRAIL_FRAMES) trailLen += 1;
-        for (let i = 0; i < SAMPLE_COUNT; i++) {
-          const prev = i > 0 ? i - 1 : i;
-          const next = i < SAMPLE_COUNT - 1 ? i + 1 : i;
-          slot.x[i] = bufX[prev] * 0.22 + bufX[i] * 0.56 + bufX[next] * 0.22;
-          slot.y[i] = bufY[prev] * 0.22 + bufY[i] * 0.56 + bufY[next] * 0.22;
+
+        // Trigger-sync on a rising zero-crossing so consecutive frames stay anchored instead of chasing
+        let start = 0;
+        for (let i = 1; i < 256; i++) {
+          if (bufX[i - 1] <= 0 && bufX[i] > 0) { start = i; break; }
         }
+
+        const maxLen = Math.min(SAMPLE_COUNT, 2048 - start);
+        for (let i = 0; i < maxLen; i++) {
+          const idx = start + i;
+          const prev = idx > 0 ? idx - 1 : idx;
+          const next = idx < 2047 ? idx + 1 : idx;
+          slot.x[i] = bufX[prev] * 0.22 + bufX[idx] * 0.56 + bufX[next] * 0.22;
+          slot.y[i] = bufY[prev] * 0.22 + bufY[idx] * 0.56 + bufY[next] * 0.22;
+        }
+
+        // Find best returning point near (x[0], y[0]) after at least one cycle so the loop closes cleanly
+        const x0 = slot.x[0];
+        const y0 = slot.y[0];
+        const dx0 = slot.x[1] - x0;
+        const dy0 = slot.y[1] - y0;
+        let bestLen = maxLen;
+        let bestDist = Infinity;
+        const minCycle = Math.min(180, Math.floor(maxLen * 0.5));
+        for (let i = minCycle; i < maxLen - 1; i++) {
+          const ddx = slot.x[i] - x0;
+          const ddy = slot.y[i] - y0;
+          const dist = ddx * ddx + ddy * ddy;
+          const dotSlope = (slot.x[i + 1] - slot.x[i]) * dx0 + (slot.y[i + 1] - slot.y[i]) * dy0;
+          if (dotSlope > 0 && dist < bestDist) {
+            bestDist = dist;
+            bestLen = i;
+          }
+        }
+        // Snap cleanly to the best returning seam when close, otherwise draw full buffer and closePath
+        slot.len = bestDist < (peak * peak * 0.08) ? bestLen : maxLen;
       } else {
         silentFrames += 1;
         if (silentFrames >= 18) {
@@ -2207,12 +2350,14 @@
           const frame = pool[idx];
           ctx2d.globalAlpha = TRAIL_ALPHAS[offset + t] ?? 1.0;
           ctx2d.beginPath();
-          for (let i = 0; i < SAMPLE_COUNT; i++) {
+          const drawLen = frame.len || SAMPLE_COUNT;
+          for (let i = 0; i < drawLen; i++) {
             const x = cx + frame.x[i] * fixedScale;
             const y = cy - frame.y[i] * fixedScale;
             if (i === 0) ctx2d.moveTo(x, y);
             else ctx2d.lineTo(x, y);
           }
+          ctx2d.closePath();
           ctx2d.stroke();
         }
         ctx2d.restore();
