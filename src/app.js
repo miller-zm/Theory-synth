@@ -681,7 +681,7 @@
     el.finderPopup.classList.remove('hidden');
     const played = Array.from(state.findPlayedPcs);
     if (played.length === 0) {
-      el.finderNotes.textContent = 'Play notes…';
+      el.finderNotes.textContent = '';
       el.finderMatches.textContent = 'Play single notes on the keyboard to detect matching keys & scales.';
       return;
     }
@@ -689,7 +689,13 @@
     const matches = T.findMatchingScales(state.findPlayedPcs).slice(0, 8);
     el.finderMatches.innerHTML = '';
     if (matches.length === 0) { el.finderMatches.textContent = 'No exact single-scale match for those notes.'; return; }
-    matches.forEach((m) => {
+    matches.forEach((m, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement('span');
+        sep.className = 'finder-sep';
+        sep.textContent = '|';
+        el.finderMatches.appendChild(sep);
+      }
       const chip = document.createElement('span');
       chip.className = 'finder-chip';
       chip.textContent = `${m.rootLabel} ${m.shortName}`;
@@ -1632,7 +1638,7 @@
       bpmDial: { name: 'Tempo (BPM)', desc: 'Drag or scroll to set tempo from 30 to 200 BPM.', conn: 'Controls Metronome, Arp note speed, Progression pace, and Record count-in.' },
       drumVolDial: { name: 'Metronome Volume', desc: 'Drag or scroll to set loudness of the click or drum pattern.', conn: 'Independent of synth Voice and Master FX.' },
       drumStyleDial: { name: 'Click Pattern', desc: 'Drag or scroll to pick from 7 rhythm patterns (Metronome Click, Rock, Lo-Fi, Bossa, Waltz, Four-on-the-Floor, Half-Time).', conn: 'Follows your chosen Time Signature and BPM.' },
-      autoChordBtn: { name: 'Auto Diatonic Chords', desc: 'Toggle on so every in-scale key plays its natural chord automatically.', conn: 'Locks M, m, and ° while keeping 7, 9, and sus4 active for diatonic extensions.' },
+      autoModeBtn: { name: 'Auto Diatonic Chords', desc: 'Toggle on so every in-scale key plays its natural chord automatically.', conn: 'Locks M, m, and ° while keeping 7, 9, and sus4 active for diatonic extensions.' },
       inversionBtn: { name: 'Inversion', desc: 'Click to cycle chord voicings: Root position → 1st Inversion → 2nd Inversion.', conn: 'Affects live chords played with M, m, °, 7, 9, sus4, or Auto mode.' },
       octDownBtn: { name: 'Octave Down (<)', desc: 'Shifts the 24-key keyboard down one full octave for deeper bass voicings.', conn: 'Pairs with > (Octave Up).' },
       octUpBtn: { name: 'Octave Up (>)', desc: 'Shifts the 24-key keyboard up one full octave for brighter melodies.', conn: 'Pairs with < (Octave Down).' },
@@ -1673,6 +1679,7 @@
 
     const showInspect = (entry) => {
       if (!el.inspectPopup || !entry) return;
+      hideTempOverlays();
       el.inspectName.textContent = entry.name;
       el.inspectDesc.textContent = entry.desc;
       if (entry.conn) {

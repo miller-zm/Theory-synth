@@ -1,0 +1,13 @@
+no inspect explanation comes up for Auto button
+
+selected scale readout should be in the same color as the chord readout
+
+the last line of the inspect explanation should be the same color as the other two lines.
+
+when in inspect mode, if I hover over a button and then interact with it, the explanation changes to button function right away. but then if I leave the button and hover back over it quickly, the inspect explanation appears overtop of the button function. I want the button finction to disappear. 
+
+in detect mode, delete "play notes..." also put "scale finder" in the same text, position, style, size as the chord name readout. use larger font accent color for the next line and for the scale names. remove the bounding boxes around the scale names, divide them a different way. move played notes to the bottom left corner and make them larger and bolder, glowing.
+
+when in detect mode and inspect mode, the button explanations pup up over top of the scale finder output. i want the scale finder output temporarily removed until the cursor moves off of a button.
+
+everything on the output screen should be glowing in the same way that the chord name readout glows.
