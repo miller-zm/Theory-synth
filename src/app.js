@@ -1656,7 +1656,7 @@
           conn: 'Stacks with Inversion, Block/Strum/Arp feel, and Keybinds (remap in the top bar).',
         };
       }
-      const progTile = target.closest('.prog-tile, .oled-prog-tile');
+      const progTile = target.closest('.prog-tile, .oled-prog-tile, .oled-prog-item');
       if (progTile) {
         return {
           name: 'Progression Chord Tile',
@@ -1676,7 +1676,7 @@
       el.inspectName.textContent = entry.name;
       el.inspectDesc.textContent = entry.desc;
       if (entry.conn) {
-        el.inspectConn.textContent = `Connects with: ${entry.conn}`;
+        el.inspectConn.textContent = entry.conn;
         el.inspectConn.classList.remove('hidden');
       } else {
         el.inspectConn.classList.add('hidden');
@@ -1699,13 +1699,35 @@
     }
 
     if (el.chassis) {
+      let lastInteracted = null;
       el.chassis.addEventListener('pointerover', (e) => {
         if (!state.inspectMode) return;
         const entry = getInspectEntry(e.target);
+        if (lastInteracted && entry && lastInteracted === entry.name) return;
+        lastInteracted = null;
         if (entry) showInspect(entry);
         else hideInspect();
       });
+      el.chassis.addEventListener('pointerdown', (e) => {
+        if (!state.inspectMode) return;
+        // Let the engaged control show its normal OLED output instead of the explanation
+        if (e.target.closest('#inspectToggleBtn')) return;
+        const entry = getInspectEntry(e.target);
+        if (entry) {
+          lastInteracted = entry.name;
+          hideInspect();
+        }
+      });
+      el.chassis.addEventListener('wheel', (e) => {
+        if (!state.inspectMode) return;
+        const entry = getInspectEntry(e.target);
+        if (entry) {
+          lastInteracted = entry.name;
+          hideInspect();
+        }
+      }, { passive: true });
       el.chassis.addEventListener('pointerleave', () => {
+        lastInteracted = null;
         if (state.inspectMode) hideInspect();
       });
     }

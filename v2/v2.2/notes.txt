@@ -1,0 +1,9 @@
+move "sage and cream" "warm studio beige" and "slate and sand" to the pastel section.
+
+there is a bug with the vibrant dark themes where the computer key buttons show up as all white and you can't see the text.
+
+when in ? mode, remove the "? inspect" oval from the output screen. remove "connects with:", leave the rest of the sentence. I dont want the explanations to show up on top of the existing oled display, I want them to be the oled display. So the oled goes blank and only outputs the explanation in the same text and glowing style that is used to show the chord you are playing. put the name of the function in the same position, text, style, and size as the chord name. the description text is underneath in a smaller font size, but the same style.
+
+when in ? mode, when a button is engaged with that outputs to the oled, change the output from the explanation of the function to the normal button output.
+
+when a button is interacted with that outputs to the oled, it should not just output overtop of the original output. the original output should be removed and the new output should be the only output.

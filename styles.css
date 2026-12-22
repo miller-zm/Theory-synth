@@ -621,17 +621,26 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 .looper-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #34d399); border-radius: 999px; transition: width 0.05s linear; }
 .looper-bar-fill.rec { background: linear-gradient(90deg, var(--accent-coral), #EA7E5D); }
 
-/* OLED Overlays — Smooth Physics-Eased Transitions */
+/* OLED Overlays — Completely replace original OLED content (no stacking underneath) */
+.oled-panel:has(.oled-overlay:not(.hidden)) .oled-content {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.oled-panel:has(.inspect-popup:not(.hidden)) .oled-scope-bg {
+  visibility: hidden;
+  opacity: 0;
+}
 .oled-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 11, 13, 0.96);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 5;
   border-radius: 18px;
-  animation: oledFadeIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: oledFadeIn 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes oledFadeIn {
   from { opacity: 0; transform: scale(0.985); }
@@ -1720,51 +1729,38 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 .inspect-popup {
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  padding: 12px 18px;
-  gap: 5px;
-  background: rgba(12, 14, 18, 0.92);
-  backdrop-filter: blur(4px);
+  justify-content: flex-start;
+  padding: 15px 18px 14px;
+  gap: 8px;
+  background: transparent;
   pointer-events: none;
   z-index: 12;
   text-align: left;
 }
-.inspect-head {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
 .inspect-name {
-  font-size: 15px;
+  font-size: 34px;
   font-weight: 800;
-  color: var(--accent-color);
-  letter-spacing: 0.01em;
-}
-.inspect-badge {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #F4F5F7;
-  opacity: 0.65;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 1px 6px;
-  border-radius: 999px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #F8FAFC;
+  text-shadow: 0 0 8px currentColor;
+  margin-top: 2px;
 }
 .inspect-desc {
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.42;
-  color: #F2F3F5;
+  color: #F8FAFC;
+  text-shadow: 0 0 8px rgba(248, 250, 252, 0.55);
   margin: 0;
 }
 .inspect-conn {
-  font-size: 11px;
-  line-height: 1.35;
-  color: color-mix(in srgb, var(--accent-color) 85%, #FFFFFF);
-  margin: 0;
+  font-size: 12px;
   font-weight: 600;
+  line-height: 1.38;
+  color: #CBD5E1;
+  text-shadow: 0 0 8px rgba(203, 213, 225, 0.45);
+  margin: 0;
 }
 
 .settings-card { max-width: 980px; max-height: 590px; }
@@ -2069,6 +2065,14 @@ body[data-custom-bg="1"] {
 [data-theme="navy-brass"]      { --btn-bg: #2E3B52; }
 [data-theme="espresso-walnut"] { --btn-bg: #4B392F; }
 [data-theme="carbon-black"]    { --btn-bg: #2B2E35; }
+[data-theme="deep-emerald"]    { --btn-bg: #155641; }
+[data-theme="royal-indigo"]    { --btn-bg: #2D3078; }
+[data-theme="crimson-velvet"]  { --btn-bg: #6A1E2F; }
+[data-theme="midnight-teal"]   { --btn-bg: #125666; }
+[data-theme="burnt-amber"]     { --btn-bg: #703C13; }
+[data-theme="electric-plum"]   { --btn-bg: #542375; }
+[data-theme="cobalt-night"]    { --btn-bg: #194284; }
+[data-theme="magenta-dusk"]    { --btn-bg: #6E1F54; }
 
 /* Exclude .keycap buttons from flat dark/custom gradient overrides so 3D keycap profile stays intact */
 [data-theme="custom"] {
@@ -2099,7 +2103,10 @@ body[data-custom-bg="1"] {
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) :is(.chord-btn.keycap, .looper-btn.keycap) {
   background: linear-gradient(
     180deg,
@@ -2116,7 +2123,10 @@ body[data-custom-bg="1"] {
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) :is(.chord-btn.keycap, .looper-btn.keycap):is(:active, .active, .is-active):not(:disabled) {
   transform: translateY(4px);
   box-shadow:
@@ -2127,10 +2137,16 @@ body[data-custom-bg="1"] {
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) .looper-btn.keycap.rec.active { --btn-bg: #D9534F; color: #FFF8F7; }
 :is(
   [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
   [data-theme="olive-drab"], [data-theme="gunmetal"],
-  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"]
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"]
 ) .looper-btn.keycap.play.active { --btn-bg: #34D399; color: #052e1e; }
