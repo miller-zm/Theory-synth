@@ -627,9 +627,14 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
   opacity: 0;
   pointer-events: none;
 }
-.oled-panel:has(.inspect-popup:not(.hidden)) .oled-scope-bg {
+.oled-panel:has(.oled-overlay:not(.hidden)) .oled-scope-bg {
   visibility: hidden;
   opacity: 0;
+}
+.oled-panel:has(.oled-overlay:not(.finder-popup):not(.hidden)) .finder-popup {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 .oled-panel:has(.inspect-popup:not(.hidden)) .oled-overlay:not(.inspect-popup) {
   visibility: hidden;
@@ -1003,7 +1008,15 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
   align-items: center;
   justify-content: center;
 }
-.oct-btn.icon-arrow { width: 34px; padding: 0; }
+.oct-btn.icon-arrow {
+  width: 34px;
+  padding: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 1.5px;
+}
 .oct-btn:active:not(:disabled) { transform: translateY(1.5px); box-shadow: 0 1px 0 #BFB5CE; }
 .oct-btn:disabled { color: #9c95a8; cursor: not-allowed; }
 
@@ -1029,15 +1042,17 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
 .hw-toggle:disabled { opacity: 0.42; cursor: not-allowed; }
 .hw-toggle.active {
   color: var(--ink-primary);
-  transform: translateY(2.5px);
-  background: radial-gradient(ellipse at 50% 60%, #E0D8EC 0%, #D5CBE4 65%, #C8BCDB 100%);
-  box-shadow: 0 0.5px 0 #ABA0BC, inset 0 2.5px 5px rgba(45, 38, 56, 0.24), inset 0 0 0 1px rgba(45, 38, 56, 0.12);
+  transform: translateY(3px);
+  background: radial-gradient(ellipse at 50% 60%, #D5CCE2 0%, #C8BDD9 65%, #BAACCE 100%);
+  box-shadow: 0 0 0 #ABA0BC, inset 0 3.5px 7px rgba(32, 26, 44, 0.34), inset 0 0 0 1px rgba(32, 26, 44, 0.16);
 }
 
 .feel-cycle-btn {
   justify-self: end;
   height: 28px;
   width: 48px;
+  padding: 0;
+  line-height: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1051,6 +1066,13 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
   cursor: pointer;
   box-shadow: 0 2.5px 0 #BFB5CE, inset 0 1px 0 #fff;
 }
+#feelCycleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+#feelCycleIcon svg { display: block; }
 .feel-cycle-btn:active { transform: translateY(1.5px); box-shadow: 0 1px 0 #BFB5CE; }
 
 /* Recessed dark inner keybed cavity — exact V1.10 ivory keyboard colors */
@@ -1531,6 +1553,43 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
   --desk-top: #26282E; --desk-bot: #101114;
 }
 
+/* Logo-Color "Theme" Presets (v2.5) */
+[data-theme="theme-amber"] {
+  --chassis-hood-top: #F5A623; --chassis-hood-bottom: #DE8E14;
+  --chassis-face-top: #F09C19; --chassis-face-bottom: #C87B0E;
+  --chassis-lip-accent: #7A4704;
+  --ink-primary: #2B1902; --ink-muted: #5C3908;
+  --desk-top: #B8720C; --desk-bot: #4E2D02;
+}
+[data-theme="theme-cyan"] {
+  --chassis-hood-top: #38BDF8; --chassis-hood-bottom: #18A1DE;
+  --chassis-face-top: #26B0ED; --chassis-face-bottom: #0E83B8;
+  --chassis-lip-accent: #074C6B;
+  --ink-primary: #062230; --ink-muted: #0D425C;
+  --desk-top: #117DA8; --desk-bot: #053347;
+}
+[data-theme="theme-emerald"] {
+  --chassis-hood-top: #2ED590; --chassis-hood-bottom: #1DB878;
+  --chassis-face-top: #24C783; --chassis-face-bottom: #149661;
+  --chassis-lip-accent: #0A5435;
+  --ink-primary: #04291A; --ink-muted: #0B4D31;
+  --desk-top: #158C5A; --desk-bot: #063823;
+}
+[data-theme="theme-violet"] {
+  --chassis-hood-top: #B580FF; --chassis-hood-bottom: #9A5CEB;
+  --chassis-face-top: #A46CF2; --chassis-face-bottom: #7E45CC;
+  --chassis-lip-accent: #441E78;
+  --ink-primary: #1F0B3B; --ink-muted: #401B73;
+  --desk-top: #743EBF; --desk-bot: #2D154F;
+}
+[data-theme="theme-magenta"] {
+  --chassis-hood-top: #F24E8C; --chassis-hood-bottom: #DB3070;
+  --chassis-face-top: #E63B7B; --chassis-face-bottom: #B8215B;
+  --chassis-lip-accent: #630F30;
+  --ink-primary: #FFF4F8; --ink-muted: #FFD1E2;
+  --desk-top: #A81F54; --desk-bot: #4A0B24;
+}
+
 /* Vibrant Dark Hardware Themes (v2.2) */
 [data-theme="deep-emerald"] {
   --chassis-hood-top: #145E47; --chassis-hood-bottom: #0E4534;
@@ -1728,8 +1787,22 @@ button:focus-visible, .key:focus-visible, .rotary-dial:focus-visible { box-shado
   font-size: 13px;
 }
 .inspect-btn.active {
-  color: var(--accent-color) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-color) 45%, transparent), inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+  color: var(--ink-primary) !important;
+  transform: translateY(3px) !important;
+  background: radial-gradient(ellipse at 50% 60%, #D5CCE2 0%, #C8BDD9 65%, #BAACCE 100%) !important;
+  box-shadow: 0 0 0 #ABA0BC, inset 0 3.5px 7px rgba(32, 26, 44, 0.34), inset 0 0 0 1px rgba(32, 26, 44, 0.16) !important;
+}
+:is(
+  [data-theme="matte-obsidian"], [data-theme="midnight-plum"],
+  [data-theme="olive-drab"], [data-theme="gunmetal"],
+  [data-theme="navy-brass"], [data-theme="espresso-walnut"], [data-theme="carbon-black"],
+  [data-theme="deep-emerald"], [data-theme="royal-indigo"], [data-theme="crimson-velvet"],
+  [data-theme="midnight-teal"], [data-theme="burnt-amber"], [data-theme="electric-plum"],
+  [data-theme="cobalt-night"], [data-theme="magenta-dusk"], [data-theme="theme-magenta"]
+) .inspect-btn.active {
+  background: rgba(0, 0, 0, 0.5) !important;
+  color: var(--ink-primary) !important;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.9), inset 0 3.5px 8px rgba(0, 0, 0, 0.78) !important;
 }
 .inspect-popup {
   flex-direction: column;
@@ -2078,6 +2151,11 @@ body[data-custom-bg="1"] {
 [data-theme="electric-plum"]   { --btn-bg: #542375; }
 [data-theme="cobalt-night"]    { --btn-bg: #194284; }
 [data-theme="magenta-dusk"]    { --btn-bg: #6E1F54; }
+[data-theme="theme-amber"]     { --btn-bg: #F6B94E; }
+[data-theme="theme-cyan"]      { --btn-bg: #64CCF9; }
+[data-theme="theme-emerald"]   { --btn-bg: #5CE0AA; }
+[data-theme="theme-violet"]    { --btn-bg: #C69EFF; }
+[data-theme="theme-magenta"]   { --btn-bg: #F46DA0; }
 
 /* Exclude .keycap buttons from flat dark/custom gradient overrides so 3D keycap profile stays intact */
 [data-theme="custom"] {

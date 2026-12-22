@@ -1648,6 +1648,7 @@
       whiteKeyMapBtn: { name: 'White-Key Map', desc: 'Maps only the notes of your current scale onto the white keys for effortless one-hand playing in any key.', conn: 'Follows your chosen Root and Scale.' },
       scaleHighlightBtn: { name: 'Scale Highlight', desc: 'Adds a soft luminous glow to all in-scale keys across both octaves without blocking outside notes.', conn: 'Great alternative to Key Lock when you want freedom with visual guidance.' },
       keyboard: { name: '24-Key Keyboard', desc: 'Click, drag, or multi-touch keys to play live. Release a chord pad while holding a key to keep the root note ringing cleanly.', conn: 'Connects to Key Lock, White-Key Map, Chord Guide, USB MIDI, and custom Keybinds.' },
+      whyPanel: { name: 'OLED Output Screen', desc: 'Displays live chords, Roman numerals, scale info, active vectorscope wave, and parameter changes as you turn knobs or press buttons.', conn: 'Reacts live to every control on the synth. Toggle the wave with the scope icon in the top bar.' },
     };
 
     const getInspectEntry = (target) => {
@@ -1679,6 +1680,8 @@
 
     const showInspect = (entry) => {
       if (!el.inspectPopup || !entry) return;
+      // Avoid flickering/re-triggering when already displaying this exact entry
+      if (!el.inspectPopup.classList.contains('hidden') && el.inspectName.textContent === entry.name) return;
       hideTempOverlays();
       el.inspectName.textContent = entry.name;
       el.inspectDesc.textContent = entry.desc;

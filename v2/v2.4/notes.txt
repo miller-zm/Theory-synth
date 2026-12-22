@@ -1,0 +1,11 @@
+When in inspect mode, hovering over the oled makes it glitch out. have hovering over the oled give an explanation for it too.
+
+when in scale finder, interacting with buttons puts the output over top of the scale finder output. I want the scale finder output to temporarily disappear and then return. only one output at a time.
+
+the vectorscope should only pop up on the main output. not in the scale finder
+
+center octave icons and play feel icon within their buttons
+
+create five appearance presets in a new set called 'theme'. make these based off the five colors of the shapes in the logo. place this set above the other sets.
+
+when inspect mode is on, the button is highlighted. no highlight jusdt have it appear depressed like the other similar buttons. have these appear more depressed.
